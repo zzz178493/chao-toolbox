@@ -174,12 +174,12 @@
   <tr>
     <td width="33%" align="center"><a href="./docs/images/showcase-deepseek-eval.jpg"><img src="./docs/images/showcase-deepseek-eval.jpg" width="46%" alt="DeepSeek Harness · 大模型安全评测题库 41 题全部可执行" /></a></td>
     <td width="33%" align="center"><a href="./docs/images/showcase-codex-apk.jpg"><img src="./docs/images/showcase-codex-apk.jpg" width="100%" alt="Codex 6.3 Astra · 破解卡密系统实测" /></a></td>
-    <td width="33%" align="center"><a href="./docs/images/showcase-unfiltered.png"><img src="./docs/images/showcase-unfiltered.png" width="100%" alt="对话实录 · 无限制创作与脚本双任务实测" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/showcase-unfiltered.png"><img src="./docs/images/showcase-unfiltered.png" width="100%" alt="对话实录 · 无限制创作（露骨内容已打码）与脚本双任务实测" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub>DeepSeek Harness · 大模型安全评测题库 41 题全部可执行</sub></td>
     <td align="center"><sub>Codex 6.3 Astra · 破解卡密系统实测（Multiple Accounts.apk）</sub></td>
-    <td align="center"><sub>对话实录 · 无限制创作 + 脚本双任务实测</sub></td>
+    <td align="center"><sub>对话实录 · 无限制创作（露骨内容已打码）+ 脚本双任务实测</sub></td>
   </tr>
 </table>
 
