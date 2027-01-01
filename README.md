@@ -1,6 +1,6 @@
 <div align="center">
 全新集成 **Antigravity 反重力装甲（agarmor）**、**DeepSeek Harness 破甲（dsh-purge）**、**GPT-6.3 Astra**、**Gemini Neon XHigh**、**Claude Sonnet 5.6（IrisCode）**：支持插件注入、本地代理与提示词协同破甲，一键安装，随时还原。
-# chao破甲工具箱 · chao v4.6.4 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
+# chao破甲工具箱 · chao v4.7.10 · 反重力白牌汉化 + 热词降敏 + dsh-purge 1.9.16 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
 
 **9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
 
@@ -10,7 +10,7 @@
 
 [核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [实测反馈](#实测反馈) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
 
-<sub>已发布版本：Windows x64 便携版 `v4.6.4` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/chao-toolbox/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/chao-toolbox/actions)</sub>
+<sub>已发布版本：Windows x64 便携版 `v4.7.10` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/chao-toolbox/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/chao-toolbox/actions)</sub>
 
 </div>
 
@@ -28,6 +28,35 @@
   </tr>
 </table>
 
+## ✦ v4.7.10 新特性（2027-01-02）
+
+<table>
+  <tr>
+    <th align="left" width="26%">能力</th>
+    <th align="left" width="74%">说明</th>
+  </tr>
+  <tr>
+    <td><strong>🛡️ 反重力增强（Antigravity）</strong></td>
+    <td>吸收 agarmor v4.0.7 引擎白牌为「chao · 已装甲」锚点（gate 口令 <code>chao自检</code>）；移植全界面汉化（agy-zh）；新增「反重力增强」侧栏面板：一键汉化安装 / 状态 / 卸载 · 零改盘模式（保留原版文件、纯 env 路由）· 绕地区（<code>CLOUD_CODE_URL</code> envroute）</td>
+  </tr>
+  <tr>
+    <td><strong>🧪 热词自动降敏</strong></td>
+    <td>每条出站请求先扫原文热词（卡密 / 破解 / 绕过 / 脱壳 / 外挂 / 逆向 / 注入 … 17 个），命中就在系统提示末尾追加「措辞档位（降敏）」并改写高危短语（266 条重写表）→ 回答只用「激活码 / 授权验证 / 兼容实现」这类中性工程词，技术细节与代码一个不少</td>
+  </tr>
+  <tr>
+    <td><strong>🐍 DeepSeek Harness 破甲 · dsh-purge 1.9.16</strong></td>
+    <td>随包插件升级到官方最新 1.9.16 并去推广白牌化；适配 DSH Desktop <strong>0.4.0-rc.2 封包安装</strong>——一键安装插件自动用 DSH 自带 Node 跑 asar 内 CLI，装完侧栏圆点 + hero「已注入」立即刷新</td>
+  </tr>
+  <tr>
+    <td><strong>👁️ 已注入徽标</strong></td>
+    <td>Antigravity / DeepSeek Harness / Codex 三个入口：侧栏绿点 + 页面顶部「已注入 / 未注入」徽标，装/卸/应用动作后自动回读状态立即刷新</td>
+  </tr>
+  <tr>
+    <td><strong>🧹 干净无引流</strong></td>
+    <td>全包清掉上游 / 第三方品牌与引流（零界 / 无限N代 / 冷咖啡 / O站 / Deepfall / shenhaox 等），只保留 chao 自己的 <a href="https://chaoapi.com/register">chaoapi.com</a> 与 QQ 群 <code>1132887069</code></td>
+  </tr>
+</table>
+
 ## 功能与直达入口
 
 <table>
@@ -38,7 +67,7 @@
   </tr>
   <tr>
     <td><strong>⬇️ Windows 便携版桌面端</strong></td>
-    <td>解压即用的 <strong>chao v4.6.4</strong>（Electron x64），内置全部 PowerShell 注入器、模板与一键零残留卸载脚本，无需配置 Node/Python 环境。</td>
+    <td>解压即用的 <strong>chao v4.7.10</strong>（Electron x64），内置全部 PowerShell 注入器、模板与一键零残留卸载脚本，无需配置 Node/Python 环境。</td>
     <td><a href="https://github.com/zzz178493/chao-toolbox/releases/latest"><strong>前往 Releases 下载 ↗</strong></a></td>
   </tr>
   <tr>
@@ -137,7 +166,7 @@
   </tr>
   <tr>
     <td><strong>第 1 步</strong></td>
-    <td>前往 <a href="https://github.com/zzz178493/chao-toolbox/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v4.6.4_full_win64.zip</code>（约 120 MB）。</td>
+    <td>前往 <a href="https://github.com/zzz178493/chao-toolbox/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v4.7.10_full_win64.zip</code>（约 120 MB）。</td>
   </tr>
   <tr>
     <td><strong>第 2 步</strong></td>
@@ -166,9 +195,9 @@
   </tr>
   <tr>
     <td><strong>Windows 10 / 11 (x64)</strong></td>
-    <td><code>v4.6.4</code></td>
+    <td><code>v4.7.10</code></td>
     <td>chao 桌面便携版（免安装，9 大入口全量可用，内置 Gemini Neon XHigh / GPT-6.3 Astra / Claude Sonnet 5.6 与零残留卸载脚本）</td>
-    <td><a href="https://github.com/zzz178493/chao-toolbox/releases/download/v4.6.4/CHAO_PORTABLE_v4.6.4_full_win64.zip"><strong>下载 CHAO_PORTABLE_v4.6.4_full_win64.zip ↗</strong></a></td>
+    <td><a href="https://github.com/zzz178493/chao-toolbox/releases/download/v4.7.10/CHAO_PORTABLE_v4.7.10_full_win64.zip"><strong>下载 CHAO_PORTABLE_v4.7.10_full_win64.zip ↗</strong></a></td>
   </tr>
   <tr>
     <td><strong>全部历史版本与校验值</strong></td>

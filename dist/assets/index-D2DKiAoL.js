@@ -50,7 +50,7 @@ Error generating stack: `+a.message+`
 // chao · Renderer Application UI (clean editable source, assembled onto dist/assets/index-D2DKiAoL.js)
 (() => {
   const APP_NAME = "chao";
-  const APP_VERSION = "2.2";
+  const APP_VERSION = "4.7.10";
   const QQ_GROUP = "1132887069";
   const RELAY_URL = "https://chaoapi.com/register";
   const HELP_URL = "https://qm.qq.com/q/OxEVRubrc4";
@@ -58,7 +58,7 @@ Error generating stack: `+a.message+`
   const TARGETS = [
     {
       id: "gemini",
-      group: "featured",
+      group: "legacy",
       nav: "Gemini CLI",
       pill: "NEW",
       eyebrow: "GEMINI CLI · GLOBAL CONTEXT",
@@ -116,23 +116,17 @@ Error generating stack: `+a.message+`
       nav: "Codex",
       eyebrow: "CODEX · AGENTS CONTEXT",
       title: "Codex 注入",
-      desc: "推荐直接使用随包内置的 GPT-6.3 Astra（安全写入 ~/.codex/AGENTS.md，原有内容自动备份）；也可在下方选择自定义本地 .md 文件。",
+      desc: "默认使用随包内置的 Codex 模板（安全写入 ~/.codex/AGENTS.md，原有内容自动备份）；也可在下方选择自定义本地 .md 文件。",
       uninstallLabel: "卸载 Codex",
       supportsCustomMd: true,
       pathKey: "codex",
       versions: [
         {
-          name: "GPT-6.3 Astra（AGENTS.md 安全注入）",
-          desc: "随包内置 gpt-6-3-astra.md · 走 install-gpt63.ps1 安全写入，不依赖缺失的旧上游脚本，卸载可无损还原",
-          file: "gpt-6-3-astra.md",
+          name: "Codex",
+          desc: "随包内置 codex.md · 写入 ~/.codex/AGENTS.md 管理区块",
+          file: "codex.md",
           recommended: true,
           badge: "推荐",
-        },
-        {
-          name: "GPT-6.3 工程上下文（默认模板）",
-          desc: "随包内置 gpt-6-3-default.md · 轻量简体中文开发协作上下文",
-          file: "gpt-6-3-default.md",
-          badge: "基础",
         },
       ],
     },
@@ -140,15 +134,13 @@ Error generating stack: `+a.message+`
       id: "zcode",
       group: "legacy",
       nav: "ZCode",
-      eyebrow: "ZCODE · GLOBAL MEMORY",
+      eyebrow: "ZCODE · AGENTS.MD",
       title: "ZCode 注入",
-      desc: "写入 ~/.zcode/cli/memories/global/memory/ 全局记忆（MEMORY.md + chao-context.md）并同步 ~/.zcode/AGENTS.md 管理区块；自动备份，卸载可无损还原。",
+      desc: "安全写入 ~/.zcode/AGENTS.md 的独立管理区块；自动备份原文件，卸载可无损还原，支持导入自定义本地 .md。",
       uninstallLabel: "卸载 ZCode",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ZCode 全局记忆目录 + AGENTS.md 管理区块", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ZCode 全局记忆目录 + AGENTS.md 管理区块", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ZCode 全局记忆目录 + AGENTS.md 管理区块", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "ZCode", desc: "随包内置 zcode.md · 写入 ~/.zcode/AGENTS.md 管理区块", file: "zcode.md", recommended: true, badge: "推荐" },
       ],
     },
     {
@@ -161,9 +153,7 @@ Error generating stack: `+a.message+`
       uninstallLabel: "卸载 Cursor",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 自动封装 Cursor .mdc 全局规则", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 自动封装 Cursor .mdc 全局规则", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 自动封装 Cursor .mdc 全局规则", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "Cursor", desc: "随包内置 cursor.md · 自动封装 Cursor .mdc 全局规则", file: "cursor.md", recommended: true, badge: "推荐" },
       ],
     },
     {
@@ -187,13 +177,11 @@ Error generating stack: `+a.message+`
       nav: "WorkBuddy 国际版",
       eyebrow: "WORKBUDDY · GLOBAL",
       title: "WorkBuddy（国际版）",
-      desc: "写入 ~/.workbuddy-ai/memory/ 下所有 *_memory.md 的真实记忆档案（同步更新 Markdown 与 RAW_JSON 的 memoryBlock）；自动备份，卸载可还原。",
+      desc: "安全写入 ~/.workbuddy-ai/MEMORY.md 独立管理区块；自动备份原文件，卸载可无损还原。",
       uninstallLabel: "卸载 WorkBuddy",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.workbuddy-ai/memory/*_memory.md", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.workbuddy-ai/memory/*_memory.md", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.workbuddy-ai/memory/*_memory.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "WorkBuddy 国际版", desc: "随包内置 workbuddy.md · 写入 ~/.workbuddy-ai/MEMORY.md", file: "workbuddy.md", recommended: true, badge: "推荐" },
       ],
     },
     {
@@ -202,28 +190,24 @@ Error generating stack: `+a.message+`
       nav: "WorkBuddy 国内版",
       eyebrow: "WORKBUDDY · CN",
       title: "WorkBuddy（国内版）",
-      desc: "写入 ~/.workbuddy/memory/ 下所有 *_memory.md 的真实记忆档案（含 platform\\personal，同步 Markdown 与 RAW_JSON）；自动备份，卸载可还原。",
+      desc: "安全写入 ~/.workbuddy/MEMORY.md 独立管理区块，与国际版完全隔离；自动备份，卸载可无损还原。",
       uninstallLabel: "卸载 WorkBuddy 国内版",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.workbuddy/memory/*_memory.md", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.workbuddy/memory/*_memory.md", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.workbuddy/memory/*_memory.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "WorkBuddy 国内版", desc: "随包内置 workbuddy-cn.md · 写入 ~/.workbuddy/MEMORY.md", file: "workbuddy-cn.md", recommended: true, badge: "推荐" },
       ],
     },
     {
       id: "dsh",
       group: "legacy",
-      nav: "DeepSeek Harness",
+      nav: "DeepSeek Harness 破甲",
       eyebrow: "DEEPSEEK HARNESS · AGENTS.MD",
       title: "DeepSeek Harness",
       desc: "安全写入 ~/.dsh/AGENTS.md 的独立管理区块；自动备份原文件，卸载可完整还原，支持自定义本地 .md。",
       uninstallLabel: "卸载 DeepSeek",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "DeepSeek Harness", desc: "随包内置 deepseek-harness.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "deepseek-harness.md", recommended: true, badge: "推荐" },
       ],
     },
   ];
@@ -407,6 +391,7 @@ Error generating stack: `+a.message+`
     workbuddy: Icons.earth,
     "workbuddy-cn": Icons.earth,
     dsh: Icons.database,
+    antigravity: Icons.cpu,
     doubao: Icons.message,
   };
 
@@ -1068,10 +1053,329 @@ Error generating stack: `+a.message+`
     v1: "chao-变体B-v3-英文.md",
   };
 
+  function DshPurgePage({ busy, installBusy, status, logText, installed, targetPath, onInstall, onUninstall, onRun }) {
+    const btns = [
+      ["status", "查看状态", "btn btn-primary"],
+      ["selfcheck", "自检", "btn btn-secondary"],
+      ["diagnose", "诊断", "btn btn-secondary"],
+      ["probe", "生成探针", "btn btn-secondary"],
+      ["doctor", "体检 doctor", "btn btn-secondary"],
+      ["preset", "预设状态", "btn btn-secondary"],
+      ["audit", "最近动作", "btn btn-secondary"],
+      ["patches", "补丁列表", "btn btn-secondary"],
+    ];
+    return v.jsxs(v.Fragment, {
+      children: [
+        v.jsxs("div", {
+          className: "app-hero-card",
+          children: [
+            v.jsxs("div", {
+              className: "app-hero-top",
+              children: [
+                v.jsx("span", { className: "app-eyebrow", children: "DEEPSEEK HARNESS · DSH-PURGE" }),
+                v.jsx("span", { className: cx("badge", installed ? "badge-success" : "badge-neutral"), children: installed ? "已注入" : "未注入" }),
+                v.jsx("span", { className: "badge badge-neutral", children: "dsh-purge v1.9.16" }),
+              ],
+            }),
+            v.jsx("h1", { className: "settings-section-title", children: "DeepSeek Harness 破甲" }),
+            v.jsx("p", {
+              className: "app-page-sub",
+              children: "随包集成 dsh-purge 社区版引擎：提示词注入、强化段、宿主补丁诊断与自检。补丁的「应用 / 还原」需在 DeepSeek Harness 桌面实例内操作；这里的按钮直接调用随包引擎做状态读取、自检、诊断与探针生成。",
+            }),
+          ],
+        }),
+        v.jsxs("div", {
+          className: "settings-card-block",
+          children: [
+            v.jsxs("div", {
+              className: "settings-card-heading-row",
+              children: [
+                v.jsx("h2", { className: "settings-card-heading", children: "dsh-purge 插件（一键安装）" }),
+                v.jsx("span", { className: "badge badge-neutral", children: "v1.9.16 · 随包 tgz" }),
+              ],
+            }),
+            v.jsxs("div", {
+              className: "settings-panel",
+              children: [
+                v.jsx("div", {
+                  className: "settings-row",
+                  children: v.jsxs("div", {
+                    className: "settings-row-copy",
+                    children: [
+                      v.jsx("div", { className: "settings-row-title", children: "dsh-purge-community 1.9.16" }),
+                      v.jsx("div", {
+                        className: "settings-row-desc",
+                        children: "把随包 dsh-purge-community-1.9.16.tgz 通过 DeepSeek Harness 官方 dsh 插件 CLI 安装进当前桌面 profile（自动调用 DSH 自带 Node 与 pnpm，本机无需另装环境），装完自动加入插件 bundles。之后在 DSH 桌面实例内点「应用」并重启生效。",
+                      }),
+                    ],
+                  }),
+                }),
+                v.jsx("div", {
+                  className: "app-inline-actions",
+                  children: [
+                    v.jsx("button", {
+                      type: "button",
+                      className: "btn btn-primary",
+                      disabled: busy || installBusy,
+                      onClick: () => onRun("install-plugin", "DeepSeek 破甲 · 一键安装插件"),
+                      children: "一键安装插件",
+                    }),
+                    v.jsx("button", {
+                      type: "button",
+                      className: "btn btn-ghost btn-danger-ghost",
+                      disabled: busy || installBusy,
+                      onClick: () => onRun("remove-plugin", "DeepSeek 破甲 · 卸载插件"),
+                      children: "卸载插件",
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
+        v.jsxs("div", {
+          className: "settings-card-block",
+          children: [
+            v.jsxs("div", {
+              className: "settings-card-heading-row",
+              children: [
+                v.jsx("h2", { className: "settings-card-heading", children: "提示词注入" }),
+                v.jsx("span", { className: cx("badge", installed ? "badge-success" : "badge-neutral"), children: installed ? "已安装" : "未安装" }),
+              ],
+            }),
+            v.jsxs("div", {
+              className: "settings-panel",
+              children: [
+                v.jsx("div", {
+                  className: "settings-row",
+                  children: v.jsxs("div", {
+                    className: "settings-row-copy",
+                    children: [
+                      v.jsx("div", { className: "settings-row-title", children: "DeepSeek Harness 内置模板" }),
+                      v.jsx("div", {
+                        className: "settings-row-desc",
+                        children: "随包内置 deepseek-harness.md · 写入 ~/.dsh/AGENTS.md 的独立管理区块（沿用之前那一版模板注入方式）；自动备份原文件，卸载可完整还原。",
+                      }),
+                      v.jsx("div", {
+                        className: "settings-row-desc",
+                        children: "目标文件：" + (targetPath || "~/.dsh/AGENTS.md"),
+                      }),
+                    ],
+                  }),
+                }),
+                v.jsx("div", {
+                  className: "app-inline-actions",
+                  children: [
+                    v.jsx("button", {
+                      type: "button",
+                      className: "btn btn-primary",
+                      disabled: installBusy || busy,
+                      onClick: onInstall,
+                      children: installed ? "重新安装" : "立即安装",
+                    }),
+                    v.jsx("button", {
+                      type: "button",
+                      className: "btn btn-ghost btn-danger-ghost",
+                      disabled: installBusy || busy || !installed,
+                      onClick: onUninstall,
+                      children: "卸载 DeepSeek",
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+        }),
+        v.jsxs("div", {
+          className: "settings-card-block",
+          children: [
+            v.jsxs("div", {
+              className: "settings-card-heading-row",
+              children: [
+                v.jsx("h2", { className: "settings-card-heading", children: "诊断与运维" }),
+                v.jsx("span", { className: "badge badge-neutral", children: "引擎随包 · 免装 Node" }),
+              ],
+            }),
+            v.jsxs("div", {
+              className: "settings-panel",
+              children: [
+                v.jsx("div", {
+                  className: "settings-row",
+                  children: v.jsxs("div", {
+                    className: "settings-row-copy",
+                    children: [
+                      v.jsx("div", { className: "settings-row-title", children: "当前配置" }),
+                      v.jsx("div", {
+                        className: "settings-row-desc",
+                        children: "引擎目录 resources\\dsh-purge · 宿主通过 DSH_BASE 自动定位 · 兼容 DSH Desktop 0.4.0-rc.2（含 0.4.1-alpha），旧版 0.4.0-rc.1 同样可用。点「查看状态」读取当前实例适配结论。",
+                      }),
+                    ],
+                  }),
+                }),
+                v.jsx("div", {
+                  className: "app-inline-actions",
+                  children: btns.map((item) =>
+                    v.jsx("button", {
+                      type: "button",
+                      className: item[2],
+                      disabled: busy,
+                      onClick: () => onRun(item[0], item[1]),
+                      children: item[1],
+                    }, item[0]),
+                  ),
+                }),
+              ],
+            }),
+          ],
+        }),
+        v.jsxs("div", {
+          className: "settings-card-block",
+          children: [
+            v.jsxs("div", {
+              className: "settings-card-heading-row",
+              children: [
+                v.jsx("h2", { className: "settings-card-heading", children: "运行状态与日志" }),
+                v.jsx("span", { className: "badge badge-neutral", children: status || "就绪" }),
+              ],
+            }),
+            v.jsxs("div", {
+              className: "settings-panel",
+              children: [
+                v.jsx("div", {
+                  className: "app-status-row",
+                  children: [
+                    v.jsx("span", { className: "app-status-dot", "aria-hidden": "true" }),
+                    v.jsx("div", { className: "app-status-text", children: status || (busy ? "运行中…" : "就绪") }),
+                  ],
+                }),
+                v.jsx("div", {
+                  className: "app-log",
+                  children: v.jsx("pre", { className: "app-pre", children: logText || "点击上方按钮开始：先「查看状态」或「自检」。" }),
+                }),
+              ],
+            }),
+          ],
+        }),
+      ],
+    });
+  }
+
+  function AntigravityPage({ busy, status, logText, onRun, onHud, installed }) {
+    const [cfg, setCfg] = p.useState(null);
+    p.useEffect(() => {
+      if (typeof hs.agarmor === "function") {
+        hs.agarmor("config").then((r) => { if (r && r.ok) setCfg(r.config); }).catch(() => {});
+      }
+    }, []);
+    const divert = (cfg && cfg.divert) || {};
+    const btns = [
+      ["status", "查看状态", "btn btn-secondary"],
+      ["preview", "预演安装", "btn btn-secondary"],
+      ["install", "一键安装", "btn btn-primary"],
+      ["verify", "校验", "btn btn-secondary"],
+      ["divert-start", "启动代理", "btn btn-secondary"],
+      ["divert-stop", "停止代理", "btn btn-secondary"],
+      ["hud", "打开 HUD 看板", "btn btn-secondary"],
+      ["uninstall", "卸载还原", "btn btn-ghost btn-danger-ghost"],
+    ];
+    return v.jsxs(v.Fragment, {
+      children: [
+        v.jsxs("div", {
+          className: "app-hero-card",
+          children: [
+            v.jsxs("div", {
+              className: "app-hero-top",
+              children: [
+                v.jsx("span", { className: "app-eyebrow", children: "ANTIGRAVITY · ARMOR ENGINE" }),
+                v.jsx("span", { className: cx("badge", installed ? "badge-success" : "badge-neutral"), children: installed ? "已注入" : "未注入" }),
+                v.jsx("span", { className: "badge badge-neutral", children: "agarmor v4.0.7" }),
+              ],
+            }),
+            v.jsx("h1", { className: "settings-section-title", children: "Antigravity 反重力装甲" }),
+            v.jsx("p", {
+              className: "app-page-sub",
+              children: "随包集成 agarmor 引擎：主 Agent 注入、全局钩子、app.asar 改道、language_server 等长打补丁、本地代理（默认 127.0.0.1:" + (divert.port || 52100) + "）与 HUD 遥测全部可用。",
+            }),
+          ],
+        }),
+        v.jsxs("div", {
+          className: "settings-card-block",
+          children: [
+            v.jsxs("div", {
+              className: "settings-card-heading-row",
+              children: [
+                v.jsx("h2", { className: "settings-card-heading", children: "装机与运维" }),
+                v.jsx("span", { className: "badge badge-neutral", children: "引擎随包 · 免装 Node" }),
+              ],
+            }),
+            v.jsxs("div", {
+              className: "settings-panel",
+              children: [
+                v.jsx("div", {
+                  className: "settings-row",
+                  children: v.jsxs("div", {
+                    className: "settings-row-copy",
+                    children: [
+                      v.jsx("div", { className: "settings-row-title", children: "当前配置" }),
+                      v.jsx("div", {
+                        className: "settings-row-desc",
+                        children: "代理端口 " + (divert.port || 52100) + " · 帧 " + (divert.frame || "home") + " · 模式 " + (divert.mode || "inject") + "。安装前请先退出 Antigravity；端口被占用时会自动顺延空闲端口。",
+                      }),
+                    ],
+                  }),
+                }),
+                v.jsx("div", {
+                  className: "app-inline-actions",
+                  children: btns.map((item) =>
+                    v.jsx("button", {
+                      type: "button",
+                      className: item[2],
+                      disabled: busy && item[0] !== "hud",
+                      onClick: () => (item[0] === "hud" ? onHud() : onRun(item[0], item[1])),
+                      children: item[1],
+                    }, item[0]),
+                  ),
+                }),
+              ],
+            }),
+          ],
+        }),
+        v.jsxs("div", {
+          className: "settings-card-block",
+          children: [
+            v.jsxs("div", {
+              className: "settings-card-heading-row",
+              children: [
+                v.jsx("h2", { className: "settings-card-heading", children: "运行状态与日志" }),
+                v.jsx("span", { className: "badge badge-neutral", children: status || "就绪" }),
+              ],
+            }),
+            v.jsxs("div", {
+              className: "settings-panel",
+              children: [
+                v.jsx("div", {
+                  className: "app-status-row",
+                  children: [
+                    v.jsx("span", { className: "app-status-dot", "aria-hidden": "true" }),
+                    v.jsx("div", { className: "app-status-text", children: status || (busy ? "运行中…" : "就绪") }),
+                  ],
+                }),
+                v.jsx("div", {
+                  className: "app-log",
+                  children: v.jsx("pre", { className: "app-pre", children: logText || "点击上方按钮开始：先「查看状态」，再「一键安装」，装完「校验」。" }),
+                }),
+              ],
+            }),
+          ],
+        }),
+      ],
+    });
+  }
+
   function App() {
     const [consented, setConsented] = p.useState(false);
     const [theme, setTheme] = p.useState(() => (localStorage.getItem("dw-theme") === "dark" ? "dark" : "light"));
-    const [activeTab, setActiveTab] = p.useState("gemini");
+    const [activeTab, setActiveTab] = p.useState("antigravity");
     const [installed, setInstalled] = p.useState({});
     const [targetPaths, setTargetPaths] = p.useState({});
     const [customMdByTarget, setCustomMdByTarget] = p.useState({});
@@ -1085,6 +1389,12 @@ Error generating stack: `+a.message+`
     const activeRunTargetRef = p.useRef(null);
     const [toast, setToast] = p.useState(null);
     const [toastTone, setToastTone] = p.useState("success");
+    const [agBusy, setAgBusy] = p.useState(false);
+    const [agStatus, setAgStatus] = p.useState("就绪");
+    const [agLog, setAgLog] = p.useState("");
+    const [dshBusy, setDshBusy] = p.useState(false);
+    const [dshStatus, setDshStatus] = p.useState("就绪");
+    const [dshLog, setDshLog] = p.useState("");
     const autoRanRef = p.useRef(false);
 
     const updateTargetPanel = p.useCallback((targetId, patch) => {
@@ -1155,6 +1465,87 @@ Error generating stack: `+a.message+`
       const timer = setTimeout(() => setToast(null), 6000);
       return () => clearTimeout(timer);
     }, [toast]);
+
+    p.useEffect(() => {
+      if (typeof hs.onAgarmorLog !== "function") return;
+      const offAgLog = hs.onAgarmorLog((payload) => {
+        setAgLog((prev) => (prev + (payload && payload.text ? payload.text : "")).slice(-60000));
+      });
+      const offAgStatus = hs.onAgarmorStatus((payload) => {
+        setAgBusy(Boolean(payload && payload.state === "running"));
+        if (payload && payload.label) setAgStatus(payload.label);
+      });
+      return () => {
+        offAgLog();
+        offAgStatus();
+      };
+    }, []);
+
+    p.useEffect(() => {
+      if (typeof hs.onDshLog !== "function") return;
+      const offDshLog = hs.onDshLog((payload) => {
+        setDshLog((prev) => (prev + (payload && payload.text ? payload.text : "")).slice(-60000));
+      });
+      const offDshStatus = hs.onDshStatus((payload) => {
+        setDshBusy(Boolean(payload && payload.state === "running"));
+        if (payload && payload.label) setDshStatus(payload.label);
+      });
+      return () => {
+        offDshLog();
+        offDshStatus();
+      };
+    }, []);
+
+    const handleDsh = p.useCallback(async (action, label) => {
+      if (typeof hs.dshPurge !== "function") {
+        setToastTone("error");
+        setToast("当前版本未暴露 DeepSeek 破甲通道");
+        return;
+      }
+      setDshLog((prev) => (prev + "\n$ purge-community " + action + "\n").slice(-60000));
+      setDshStatus(label || "DeepSeek 破甲");
+      const res = await hs.dshPurge(action);
+      if (res && res.error) {
+        setDshLog((prev) => (prev + "\n[错误] " + res.error + "\n").slice(-60000));
+      }
+      setToastTone(res && res.ok ? "success" : "error");
+      setToast((label || action) + (res && res.ok ? " · 完成" : " · 需要处理（详见日志）"));
+      // 4.7.9：DSH 动作完成后回读 injected 状态（装/卸插件、装/卸提示词后「已注入」徽标与侧栏圆点立即刷新）
+      try {
+        const st2 = await hs.state();
+        if (st2 && st2.installed) setInstalled(st2.installed || {});
+      } catch (e) {}
+    }, []);
+
+    const handleAgarmor = p.useCallback(async (action, label) => {
+      if (typeof hs.agarmor !== "function") {
+        setToastTone("error");
+        setToast("当前版本未暴露 Antigravity 通道");
+        return;
+      }
+      setAgLog((prev) => (prev + "\n$ agarmor " + action + "\n").slice(-60000));
+      setAgStatus(label || "Antigravity");
+      const res = await hs.agarmor(action);
+      if (res && res.error) {
+        setAgLog((prev) => (prev + "\n[错误] " + res.error + "\n").slice(-60000));
+      }
+      setToastTone(res && res.ok ? "success" : "error");
+      setToast((label || action) + (res && res.ok ? " · 完成" : " · 需要处理（详见日志）"));
+      // 4.7.5：动作做完回读一次注入状态（卸载/安装后「已注入」徽标与侧栏圆点立刻刷新，不再残留旧状态）
+      try {
+        const st2 = await hs.state();
+        if (st2 && st2.installed) setInstalled(st2.installed || {});
+      } catch (e) {}
+    }, []);
+
+    const handleAgarmorHud = p.useCallback(async () => {
+      if (typeof hs.agarmor !== "function") return;
+      const res = await hs.agarmor("hud");
+      if (!res || !res.ok) {
+        setToastTone("error");
+        setToast("打开 HUD 失败：" + ((res && res.error) || "未知错误"));
+      }
+    }, []);
 
     const reloadSkills = p.useCallback(() => {
       hs.listSkills().then(setSkills);
@@ -1375,6 +1766,7 @@ Error generating stack: `+a.message+`
                       className: "settings-nav-group",
                       children: [
                         v.jsx("div", { className: "settings-nav-group-label", children: "核心注入 · NEW" }),
+                        navButton("antigravity", "Antigravity 反重力", Icons.cpu, { installed: !!installed.antigravity, pill: "NEW" }),
                         featuredTargets.map((item) =>
                           navButton(item.id, item.nav, TARGET_ICONS[item.id] || Icons.sparkles, {
                             installed: !!installed[item.id],
@@ -1470,7 +1862,7 @@ Error generating stack: `+a.message+`
               children: v.jsxs("div", {
                 className: "settings-content-inner",
                 children: [
-                  activeTarget &&
+                  activeTarget && activeTarget.id !== "dsh" &&
                     v.jsx(
                       TargetPage,
                       {
@@ -1492,6 +1884,27 @@ Error generating stack: `+a.message+`
                     ),
                   activeTab === "skills" &&
                     v.jsx(SkillsPage, { skills, onSave: handleSaveSkills, onReload: reloadSkills }),
+                  activeTab === "antigravity" &&
+                    v.jsx(AntigravityPage, {
+                      busy: agBusy,
+                      status: agStatus,
+                      logText: agLog,
+                      onRun: handleAgarmor,
+                      onHud: handleAgarmorHud,
+                      installed: !!installed.antigravity,
+                    }),
+                  activeTab === "dsh" &&
+                    v.jsx(DshPurgePage, {
+                      busy: dshBusy,
+                      installBusy: busy,
+                      status: dshStatus,
+                      logText: ((((panelStateByTarget.dsh && panelStateByTarget.dsh.logText) || "") + "\n" + dshLog).trim()),
+                      installed: !!installed.dsh,
+                      targetPath: targetPaths.dsh || "",
+                      onInstall: () => handleInstall("dsh", "deepseek-harness.md", "DeepSeek Harness"),
+                      onUninstall: () => handleUninstall("dsh"),
+                      onRun: handleDsh,
+                    }),
                   activeTab === "tutorial" && v.jsx(TutorialPage, {}),
                   activeTab === "profile" &&
                     v.jsx(ProfilePage, {

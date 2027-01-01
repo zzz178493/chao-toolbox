@@ -1,0 +1,65 @@
+/* chao 工具箱 4.6.3 · 技能库板块（从 12 技能增强版移植）
+   只新增「技能库」入口按钮与承载页面（iframe）所需样式，不改动 4.6.3 原有外观。 */
+
+:root[data-theme='light'] {
+  --chao-ui-card: rgba(255, 255, 255, .94);
+  --chao-ui-panel: rgba(247, 247, 252, .76);
+  --chao-ui-border: #dbdeec;
+  --chao-ui-border-soft: #e5e6ef;
+  --chao-ui-text: #19213b;
+  --chao-ui-muted: #555f7a;
+  --chao-ui-accent: #5135bb;
+  --chao-ui-active: #ede9fc;
+  --chao-ui-indicator: #7151e3;
+}
+
+:root[data-theme='dark'] {
+  --chao-ui-card: rgba(30, 31, 47, .94);
+  --chao-ui-panel: rgba(22, 22, 37, .68);
+  --chao-ui-border: #41425d;
+  --chao-ui-border-soft: #383a52;
+  --chao-ui-text: #f2f0fb;
+  --chao-ui-muted: #bfc2d7;
+  --chao-ui-accent: #d1c3ff;
+  --chao-ui-active: #373151;
+  --chao-ui-indicator: #a98cf9;
+}
+
+.chao-workbench-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 8px;
+  background: var(--chao-ui-panel);
+  color: var(--chao-ui-text);
+  border: 1px solid var(--chao-ui-border);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: background .16s, border-color .16s, box-shadow .16s;
+}
+.chao-workbench-link:hover, .chao-workbench-link[aria-expanded='true'] {
+  background: var(--chao-ui-active);
+  border-color: color-mix(in srgb, var(--chao-ui-indicator) 46%, var(--chao-ui-border));
+}
+.chao-workbench-link[aria-expanded='true'] { box-shadow: inset 3px 0 var(--chao-ui-indicator); }
+.chao-workbench-link:focus-visible { outline: 2px solid var(--chao-ui-indicator); outline-offset: 1px; }
+.chao-library-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 8px; background: var(--chao-ui-active); color: var(--chao-ui-accent); }
+.chao-library-label { flex: 1; min-width: 0; }
+.chao-library-label strong, .chao-library-label small { display: block; white-space: nowrap; }
+.chao-library-label strong { font-size: 12.5px; font-weight: 750; line-height: 1.35; }
+.chao-library-label small { margin-top: 2px; color: var(--chao-ui-muted); font-size: 10px; line-height: 1.35; }
+.chao-library-chevron { color: var(--chao-ui-muted); flex: none; }
+.chao-workbench-link[aria-expanded='true'] .chao-library-chevron { color: var(--chao-ui-accent); }
+
+.chao-library-frame { flex: 1; display: block; min-width: 0; width: 100%; height: 100%; border: 0; color-scheme: light; background: var(--chao-ui-card); }
+:root[data-theme='dark'] .chao-library-frame { color-scheme: dark; }
+.chao-library-frame[hidden] { display: none !important; }
+.settings-shell-full.chao-workbench-open > .settings-content { display: none !important; }
+:root[data-theme] .settings-shell-full.chao-workbench-open .settings-nav-item.active:not(:hover) { background: transparent; color: var(--chao-ui-muted); box-shadow: none; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chao-workbench-link { transition: none; }
+}

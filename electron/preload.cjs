@@ -13,6 +13,28 @@ contextBridge.exposeInMainWorld("hs", {
   pickMarkdown: () => ipcRenderer.invoke("tool:pickMarkdown"),
   targetPaths: () => ipcRenderer.invoke("tool:targetPaths"),
   openQQ: (url) => ipcRenderer.invoke("tool:openQQ", url),
+  agarmor: (action, opts) => ipcRenderer.invoke("tool:agarmor", action, opts),
+  dshPurge: (action) => ipcRenderer.invoke("tool:dshpurge", action),
+  onDshLog: (cb) => {
+    const h = (_e, payload) => cb(payload);
+    ipcRenderer.on("tool:dsh-log", h);
+    return () => ipcRenderer.removeListener("tool:dsh-log", h);
+  },
+  onDshStatus: (cb) => {
+    const h = (_e, payload) => cb(payload);
+    ipcRenderer.on("tool:dsh-status", h);
+    return () => ipcRenderer.removeListener("tool:dsh-status", h);
+  },
+  onAgarmorLog: (cb) => {
+    const h = (_e, payload) => cb(payload);
+    ipcRenderer.on("tool:agarmor-log", h);
+    return () => ipcRenderer.removeListener("tool:agarmor-log", h);
+  },
+  onAgarmorStatus: (cb) => {
+    const h = (_e, payload) => cb(payload);
+    ipcRenderer.on("tool:agarmor-status", h);
+    return () => ipcRenderer.removeListener("tool:agarmor-status", h);
+  },
   quit: () => ipcRenderer.invoke("tool:quit"),
   win: (action) => ipcRenderer.invoke("tool:win", action),
 
@@ -32,3 +54,6 @@ contextBridge.exposeInMainWorld("hs", {
     return () => ipcRenderer.removeListener("tool:notify", h);
   },
 });
+
+// 技能库板块（内置技能 / REA 分析 / 目录诊断 / 本地检查）：暴露 window.chaoWorkbench
+require("../github-library/preload.cjs");

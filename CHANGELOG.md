@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.7.10] - 2027-01-02
+
+### Added
+- **反重力增强（Antigravity）**：agarmor 引擎白牌化为「chao · 已装甲」锚点（gate 口令 `chao自检`，badge 关闭，banner 开）；移植全界面汉化 `resources\agarmor\zh`；新增侧栏「反重力增强」面板（`dist/chao-agy.js/.css`）：汉化安装/状态/卸载、零改盘模式（install-zero / verify-zero / envroute）、绕地区。
+- **热词自动降敏**：`tame.mjs` 新增 17 个 HOT_WORDS + 266 条 REFRAME 重写表 + SOFT_TONE 措辞档位，出站层按最新用户消息触发，回答改用中性工程词（激活码/授权验证/兼容实现…），技术细节不减。
+- **DeepSeek Harness 破甲升级 dsh-purge 1.9.16**：去推广/去外链白牌化（README 去徽章+Deepfall 广告+贡献者墙、删 docs/upstream 与 build-market.mjs、面板 credit 改 chao 定制版、package.json author/homepage→chao、welcome 链接→chaoapi.com）；`repository.url`、LICENSE、更新源保留。
+- **DSH Desktop 0.4.0-rc.2 封包安装兼容**：`dshBaseDir` 认 `resources\app.asar\dsh\node_modules\@deepseek-ai`；`runDshPlugin` 对 .asar 内 CLI 改用 DSH 自带 Electron Node（`ELECTRON_RUN_AS_NODE=1`）跑 `plugin add`；`runDshPurge` 去掉 `ELECTRON_NO_ASAR`；随包 dsh-purge 补 `node_modules\yaml` 2.9.1。
+- **已注入徽标**：Antigravity / DeepSeek Harness / Codex 侧栏圆点 + hero「已注入/未注入」徽标，动作后回读状态刷新。
+
+### Changed
+- 版本号 `package.json` / `APP_VERSION` / 面板徽标 / zip 名统一 `4.7.10`。
+- 安装包：`CHAO_PORTABLE_v4.7.10_full_win64.zip`（130,554,623 B，sha16=`ACC447534EB034FE`，排除 agarmor state/logs 与 debug.log）。
+
 ## [4.6.4] - 2027-01-01
 
 ### Added

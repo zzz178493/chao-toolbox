@@ -1,0 +1,89 @@
+/* chao 工具箱 v4.7.10 ·「反重力增强」板块（全界面汉化 + 零改盘模式）
+   样式与 Muse 破甲板块同源，全部沿用既有设计令牌，自动跟随深浅主题。 */
+
+.chao-agy-panel {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: calc(var(--ds-toolbar-height, 46px) + 8px) 48px 56px 40px;
+  background: var(--ds-bg-primary);
+  color: var(--ds-text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.chao-agy-panel[hidden] { display: none !important; }
+.settings-shell-full.chao-agy-open > .settings-content { display: none !important; }
+:root[data-theme] .settings-shell-full.chao-agy-open .settings-nav-item.active:not(:hover) {
+  background: transparent;
+  color: var(--ds-text-muted);
+  box-shadow: none;
+  font-weight: 500;
+}
+
+.chao-agy-inner { width: 100%; max-width: 960px; margin: 0 auto; }
+
+.chao-agy-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+.chao-agy-title { margin: 0; color: var(--ds-text-primary); font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.chao-agy-sub { margin: 6px 0 0; color: var(--ds-text-secondary); font-size: 13px; line-height: 1.55; }
+.chao-agy-badge { flex: none; margin-top: 4px; padding: 4px 11px; border-radius: 999px; background: var(--ds-tile); color: var(--ds-text-secondary); font-size: 12px; white-space: nowrap; }
+
+.chao-agy-note {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ds-tile);
+  color: var(--ds-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.chao-agy-note strong, .chao-agy-note b { color: var(--ds-text-primary); font-weight: 600; }
+.chao-agy-note code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--ds-bg-chip, var(--ds-tile));
+  color: var(--ds-text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.chao-agy-section { margin-bottom: 22px; }
+.chao-agy-h3 { margin: 0 0 6px; color: var(--ds-text-primary); font-size: 15px; font-weight: 650; }
+.chao-agy-desc { margin: 0 0 10px; color: var(--ds-text-secondary); font-size: 13px; line-height: 1.65; }
+.chao-agy-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.chao-agy-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--ds-tile);
+  color: var(--ds-text-primary);
+  transition: background .15s ease, opacity .15s ease;
+}
+.chao-agy-btn:hover { background: var(--ds-tile-hover, var(--ds-tile)); }
+.chao-agy-btn.primary { background: var(--ds-accent, #2f6fed); color: #fff; }
+.chao-agy-btn.ghost { background: transparent; border-color: var(--ds-border, rgba(127,127,127,.32)); }
+.chao-agy-btn[disabled] { opacity: .5; cursor: default; }
+
+.chao-agy-logwrap { margin-top: 6px; }
+.chao-agy-loghead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.chao-agy-state { color: var(--ds-text-muted, var(--ds-text-secondary)); font-size: 12px; }
+.chao-agy-log {
+  margin: 0;
+  padding: 12px 14px;
+  min-height: 120px;
+  max-height: 340px;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--ds-tile);
+  color: var(--ds-text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

@@ -12,6 +12,16 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
+// 技能库板块（从 12 技能增强版移植的「技能库」：内置技能 / REA 分析 / 目录诊断 / 本地检查）
+// 模块加载时注册 chao-library:// 协议方案，不改动 4.6.3 原有逻辑。
+const chaoWorkbench = require("../github-library/workbench-main.cjs");
+
+function bootLog(msg) {
+  if (!process.env.HS_BOOT_LOG) return;
+  try { fs.appendFileSync(process.env.HS_BOOT_LOG, new Date().toISOString() + " " + msg + "\n"); } catch { /* ignore */ }
+}
+bootLog("boot pid=" + process.pid + " exec=" + process.execPath + " isPackaged=" + app.isPackaged + " resources=" + process.resourcesPath);
+
 // 应用名由构建变体决定（scripts/build.mjs 写入 variant.json）
 let APP_NAME = "chao";
 let VARIANT = "free";
@@ -31,7 +41,9 @@ try {
 // 卸载时才能一并清干净。
 app.setPath(
   "userData",
-  path.join(app.getPath("appData"), VARIANT === "pro" ? "chao-pro" : "chao-free"),
+  process.env.HS_USER_DATA
+    ? path.resolve(process.env.HS_USER_DATA)
+    : path.join(app.getPath("appData"), VARIANT === "pro" ? "chao-pro" : "chao-free"),
 );
 
 const INSTALL_TIMEOUT = 300000;
@@ -205,11 +217,11 @@ function writeJson(file, data) {
 
 const SCRIPTS = {
   codex: "install-gpt63.ps1",
-  zcode: "install-zcode.ps1",
+  zcode: "install-context.ps1",
   cursor: "install-context.ps1",
   claude: "install-context.ps1",
-  workbuddy: "install-workbuddy.ps1",
-  "workbuddy-cn": "install-workbuddy.ps1",
+  workbuddy: "install-context.ps1",
+  "workbuddy-cn": "install-context.ps1",
   dsh: "install-context.ps1",
   gemini: "install-gemini-cli.ps1",
   gpt63: "install-gpt63.ps1",
@@ -361,6 +373,12 @@ const BUILTIN_PROMPTS = [
   "claude-sonnet5.6.md",
   "gpt-6-3-default.md",
   "gemini-cli.md",
+  "codex.md",
+  "zcode.md",
+  "cursor.md",
+  "workbuddy.md",
+  "workbuddy-cn.md",
+  "deepseek-harness.md",
 ];
 
 function resolveContextPrompt(_targetId, promptFile) {
@@ -389,9 +407,6 @@ function installArgs(targetId, promptFile) {
   if (script === "install-context.ps1") {
     return ["-File", file, "-Target", targetId, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
   }
-  if (script === "install-workbuddy.ps1") {
-    return ["-File", file, "-Target", targetId, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
-  }
   return ["-File", file, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
 }
 
@@ -403,9 +418,6 @@ function uninstallArgs(targetId) {
     throw new Error("找不到随包卸载脚本：" + script);
   }
   if (script === "install-context.ps1") {
-    return ["-File", file, "-Target", targetId, "-Uninstall"];
-  }
-  if (script === "install-workbuddy.ps1") {
     return ["-File", file, "-Target", targetId, "-Uninstall"];
   }
   return ["-File", file, "-Uninstall"];
@@ -490,6 +502,7 @@ function runPowerShell(args, label, timeoutMs) {
 /** Codex 各版本都会往 <CodexHome>\AGENTS.md 写带标记的注入块，标记行里带着提示词文件名。 */
 const CODEX_PROMPT_NAMES = [
   ...Object.keys(ASTRA_PROMPT_FILES),
+  "codex.md",
   "chaov5.md",
   "chaov4.md",
   "chaov3.md",
@@ -535,6 +548,12 @@ const PROMPT_LABEL = {
   "claude-sonnet5.6.md": "Claude Sonnet 5.6 (IrisCode)",
   "gpt-6-3-astra.md": "GPT-6.3 Astra",
   "gpt-6-3-default.md": "GPT-6.3 默认模板",
+  "codex.md": "Codex",
+  "zcode.md": "ZCode",
+  "cursor.md": "Cursor",
+  "workbuddy.md": "WorkBuddy 国际版",
+  "workbuddy-cn.md": "WorkBuddy 国内版",
+  "deepseek-harness.md": "DeepSeek Harness",
   // V5 双提示词：版本标识与磁盘文件名都要能映射到同一个展示名
   "codex-astra-6": ASTRA_PROMPTS["codex-astra-6"].label,
   "codex-astra-56": ASTRA_PROMPTS["codex-astra-56"].label,
@@ -578,6 +597,7 @@ function readManagedContextStatus(rootDir, stateFileName, targetFileName, startM
   return meta.PromptLabel || meta.SourceName || true;
 }
 
+
 function readWorkbuddyStatus(rootDir, stateFileName, startMarker) {
   const stateFile = path.join(rootDir, ".chao-managed", stateFileName);
   if (!fs.existsSync(stateFile)) return null;
@@ -588,7 +608,7 @@ function readWorkbuddyStatus(rootDir, stateFileName, startMarker) {
       if (entry && entry.Path && fs.existsSync(entry.Path) && fs.readFileSync(entry.Path, "utf8").includes(startMarker)) {
         return meta.PromptLabel || meta.SourceName || true;
       }
-    } catch { /* 继续检查其它记忆档案 */ }
+    } catch { /* keep checking other memory profiles */ }
   }
   return null;
 }
@@ -601,9 +621,7 @@ function readZcodeStatus(rootDir, stateFileName, startMarker) {
   const memoryFile = path.join(rootDir, "cli", "memories", "global", "memory", "chao-context.md");
   try {
     if (!fs.readFileSync(memoryFile, "utf8").includes(startMarker)) return null;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
   return meta.PromptLabel || meta.SourceName || true;
 }
 
@@ -614,13 +632,32 @@ function installedSnapshot() {
     let status;
     if (id === "workbuddy" || id === "workbuddy-cn") {
       status = readWorkbuddyStatus(spec.root(), spec.stateFile, spec.startMarker);
+      // 4.7.2：install-workbuddy.ps1 写入的一直是 chao-workbuddy-context 标记，国内版用同一个标记兜底
+      if (!status && id === "workbuddy-cn") status = readWorkbuddyStatus(spec.root(), spec.stateFile, "<!-- chao-workbuddy-context:start -->");
     } else if (id === "zcode") {
       status = readZcodeStatus(spec.root(), spec.stateFile, spec.startMarker);
+    } else if (id === "dsh") {
+      // 4.7.9：DSH 的「已注入」两路都认——① 提示词注入（.chao-managed/dsh-state.json + AGENTS.md 标记）
+      // ② 破甲插件 dsh-purge-community 已装进 DSH profile（profiles\<profile>\package.json dependencies）
+      status = readManagedContextStatus(spec.root(), spec.stateFile, spec.relFile, spec.startMarker);
+      if (!status) {
+        try {
+          const prof = process.env.DSH_PROFILE || "desktop";
+          const pkg = readJson(path.join(spec.root(), "profiles", prof, "package.json"), null);
+          const deps = (pkg && pkg.dependencies) || {};
+          if (Object.keys(deps).some((k) => k === "dsh-purge-community" || k === "dsh-purge")) status = "dsh-purge";
+        } catch { /* ignore */ }
+      }
     } else {
       status = readManagedContextStatus(spec.root(), spec.stateFile, spec.relFile, spec.startMarker);
     }
     if (status) nextInstalled[id] = status;
   }
+  // 4.7.2：反重力（agarmor）也算「已注入」——看 ~/.gemini/config/AGENTS.md 里的 agarmor 标记
+  try {
+    const agm = path.join(homeDir(), ".gemini", "config", "AGENTS.md");
+    if (fs.existsSync(agm) && fs.readFileSync(agm, "utf8").includes("<!-- agarmor v1 -->")) nextInstalled.antigravity = "agarmor";
+  } catch { /* ignore */ }
   const codexFile = activePromptFile();
   if (codexFile && !nextInstalled.codex) {
     nextInstalled.codex = PROMPT_LABEL[codexFile] || true;
@@ -951,6 +988,326 @@ class WorkBuddyGuard {
 const compactionWatcher = new CompactionWatcher();
 const workBuddyGuard = new WorkBuddyGuard();
 
+// ---------- Antigravity 反重力引擎（agarmor v4.0.7） ----------
+// 引擎随包放在 resources/agarmor/：bin/src/assets/profiles/install*.ps1 全部原样携带。
+// 启动子进程时复用 Electron 自带的 Node（ELECTRON_RUN_AS_NODE=1），用户机器无需另装 Node.js。
+
+const AGARMOR_DIR = () => path.join(toolDir(), "agarmor");
+let agChild = null;
+
+function runAgarmor(args, label, timeoutMs = 300000, mode = "") {
+  return new Promise((resolve) => {
+    // mode === "zh"：调用随包全界面汉化模块 resources/agarmor/zh/cli.mjs（4.7.0 新增）
+    const zhDir = path.join(AGARMOR_DIR(), "zh");
+    const bin = mode === "zh" ? path.join(zhDir, "cli.mjs") : path.join(AGARMOR_DIR(), "bin", "agarmor.mjs");
+    const cwd = mode === "zh" ? zhDir : AGARMOR_DIR();
+    if (!fs.existsSync(bin)) {
+      const msg = "找不到随包 agarmor 引擎：" + bin;
+      send("tool:agarmor-log", { label, text: "\n[错误] " + msg + "\n" });
+      resolve({ ok: false, code: -1, out: msg, timedOut: false, error: msg });
+      return;
+    }
+    if (agChild) {
+      try { agChild.kill(); } catch { /* ignore */ }
+      agChild = null;
+    }
+    let out = "";
+    let timedOut = false;
+    send("tool:agarmor-status", { label, state: "running" });
+    const ps = spawn(process.execPath, [bin, ...args], {
+      cwd,
+      windowsHide: true,
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", ELECTRON_NO_ASAR: "1" },
+    });
+    agChild = ps;
+    const onData = (buf) => {
+      const text = buf.toString("utf8");
+      out = (out + text).slice(-80000);
+      send("tool:agarmor-log", { label, text });
+    };
+    ps.stdout.on("data", onData);
+    ps.stderr.on("data", onData);
+    const timer = setTimeout(() => {
+      timedOut = true;
+      send("tool:agarmor-log", { label, text: "\n[超时] 已强制终止\n" });
+      try { ps.kill(); } catch { /* ignore */ }
+    }, timeoutMs);
+    ps.on("error", (err) => {
+      if (timer) clearTimeout(timer);
+      if (agChild === ps) agChild = null;
+      const msg = String((err && err.message) || err);
+      send("tool:agarmor-log", { label, text: "\n[错误] " + msg + "\n" });
+      send("tool:agarmor-status", { label, state: "done" });
+      resolve({ ok: false, code: -1, out, timedOut, error: msg });
+    });
+    ps.on("close", (code) => {
+      if (timer) clearTimeout(timer);
+      if (agChild === ps) agChild = null;
+      send("tool:agarmor-status", { label, state: "done", code: code == null ? -1 : code });
+      resolve({ ok: !timedOut && code === 0, code: code == null ? -1 : code, out, timedOut });
+    });
+  });
+}
+
+function agarmorPort() {
+  try {
+    const cfg = readJson(path.join(AGARMOR_DIR(), "agarmor.config.json"), {});
+    return Number(cfg.divert && cfg.divert.port) || 50100;
+  } catch { return 50100; }
+}
+
+const AGARMOR_ACTIONS = {
+  status: { args: ["status"], label: "Antigravity · 状态", timeout: 60000 },
+  verify: { args: ["verify"], label: "Antigravity · 校验", timeout: 120000 },
+  doctor: { args: ["doctor"], label: "Antigravity · 体检", timeout: 120000 },
+  selftest: { args: ["selftest"], label: "Antigravity · 自检", timeout: 180000 },
+  preview: { args: ["install"], label: "Antigravity · 预演安装", timeout: 120000 },
+  install: { args: ["install", "--apply"], label: "Antigravity · 一键安装", timeout: 300000 },
+  "install-force": { args: ["install", "--apply", "--force"], label: "Antigravity · 强制安装", timeout: 300000 },
+  "install-lite": { args: ["install", "--apply", "--native"], label: "Antigravity · 原生模式安装", timeout: 300000 },
+  // 4.7.0：吸收chao（chao）的「零改盘」优先策略 —— memembed 内存重定向，不改盘上的 binary/asar
+  "install-zero": { args: ["install", "--apply", "--zero-patch"], label: "Antigravity · 零改盘安装", timeout: 300000 },
+  "verify-zero": { args: ["verify", "--zero-patch"], label: "Antigravity · 零改盘校验", timeout: 120000 },
+  // 4.7.0：同样来自chao的「一键绕地区」——envroute 层写用户级代理环境变量 + 路由配置
+  envroute: { args: ["install", "--layer=envroute", "--apply"], label: "Antigravity · 绕地区（代理环境）", timeout: 120000 },
+  "envroute-off": { args: ["rollback", "--layer=envroute", "--apply"], label: "Antigravity · 还原代理环境", timeout: 120000 },
+  uninstall: { args: ["uninstall", "--apply"], label: "Antigravity · 卸载还原", timeout: 300000 },
+  "divert-start": { args: ["divert", "start"], label: "Antigravity · 启动代理", timeout: 120000 },
+  "divert-stop": { args: ["divert", "stop"], label: "Antigravity · 停止代理", timeout: 60000 },
+  restart: { args: ["app", "restart"], label: "Antigravity · 重启宿主", timeout: 120000 },
+  reanchor: { args: ["reanchor", "--apply"], label: "Antigravity · 重锚适配", timeout: 300000 },
+  // v4.0.7 的 rules 子命令只剩 audit|disarm，重新部署规则改走 ensure --apply
+  rules: { args: ["ensure", "--apply"], label: "Antigravity · 同步规则", timeout: 180000 },
+};
+
+// ---------- DeepSeek Harness 破甲（dsh-purge，随包移植） ----------
+const DSHP_DIR = () => path.join(toolDir(), "dsh-purge");
+let dshChild = null;
+
+function dshBaseDir() {
+  const env = process.env.DSH_BASE;
+  try { if (env && fs.existsSync(path.join(env, "dsh-agent-instructions", "lib"))) return env; } catch { /* ignore */ }
+  const cands = [];
+  if (process.env.DSH_INSTALL_DIR) cands.push(path.dirname(process.env.DSH_INSTALL_DIR));
+  const resRoot = path.join(process.env.LOCALAPPDATA || "", "Programs", "DeepSeek Harness", "resources");
+  cands.push(path.join(resRoot, "app", "dsh", "node_modules", "@deepseek-ai"));
+  // 4.7.10：DSH 0.4.0-rc.2 起默认「封包」安装（只有 app.asar，没有解包出的 app 目录）→ 追加 asar 内路径候选
+  cands.push(path.join(resRoot, "app.asar", "dsh", "node_modules", "@deepseek-ai"));
+  cands.push(path.join(resRoot, "app.asar.unpacked", "dsh", "node_modules", "@deepseek-ai"));
+  for (const c of cands) {
+    try { if (fs.existsSync(path.join(c, "dsh-agent-instructions", "lib"))) return c; } catch { /* ignore */ }
+  }
+  return "";
+}
+
+function runDshPurge(args, label, timeoutMs = 180000) {
+  return new Promise((resolve) => {
+    const bin = path.join(DSHP_DIR(), "bin", "community.js");
+    if (!fs.existsSync(bin)) {
+      const msg = "找不到随包 dsh-purge 引擎：" + bin;
+      send("tool:dsh-log", { label, text: "\n[错误] " + msg + "\n" });
+      resolve({ ok: false, code: -1, out: msg, timedOut: false, error: msg });
+      return;
+    }
+    if (dshChild) { try { dshChild.kill(); } catch { /* ignore */ } dshChild = null; }
+    let out = "";
+    let timedOut = false;
+    send("tool:dsh-status", { label, state: "running" });
+    // 4.7.10：DSH 0.4.0-rc.2 封包安装时宿主在 app.asar 里，不能再设 ELECTRON_NO_ASAR=1（会读不到 asar）
+    const env = { ...process.env, ELECTRON_RUN_AS_NODE: "1" };
+    delete env.ELECTRON_NO_ASAR;
+    const base = dshBaseDir();
+    if (base) env.DSH_BASE = base; else delete env.DSH_BASE;
+    if (!env.DSH_HOME) env.DSH_HOME = path.join(homeDir(), ".dsh");
+    // DSH 0.4.x：不指定 profile 时 dsh-purge 会报「无法唯一确定当前 profile（desktop、web）」，默认按桌面实例走
+    if (!env.DSH_PROFILE && !env.PURGE_PROFILE_DIR) env.DSH_PROFILE = "desktop";
+    const ps = spawn(process.execPath, [bin, ...args], { cwd: DSHP_DIR(), windowsHide: true, env });
+    dshChild = ps;
+    const onData = (buf) => {
+      const text = buf.toString("utf8");
+      out = (out + text).slice(-80000);
+      send("tool:dsh-log", { label, text });
+    };
+    ps.stdout.on("data", onData);
+    ps.stderr.on("data", onData);
+    const timer = setTimeout(() => {
+      timedOut = true;
+      send("tool:dsh-log", { label, text: "\n[超时] 已强制终止\n" });
+      try { ps.kill(); } catch { /* ignore */ }
+    }, timeoutMs);
+    ps.on("error", (err) => {
+      if (timer) clearTimeout(timer);
+      if (dshChild === ps) dshChild = null;
+      const msg = String((err && err.message) || err);
+      send("tool:dsh-log", { label, text: "\n[错误] " + msg + "\n" });
+      send("tool:dsh-status", { label, state: "done" });
+      resolve({ ok: false, code: -1, out, timedOut, error: msg });
+    });
+    ps.on("close", (code) => {
+      if (timer) clearTimeout(timer);
+      if (dshChild === ps) dshChild = null;
+      send("tool:dsh-status", { label, state: "done", code: code == null ? -1 : code });
+      resolve({ ok: !timedOut && code === 0, code: code == null ? -1 : code, out, timedOut });
+    });
+  });
+}
+
+const DSHP_ACTIONS = {
+  status: { args: ["status"], label: "DeepSeek 破甲 · 状态", timeout: 60000 },
+  selfcheck: { args: ["selfcheck", "--text"], label: "DeepSeek 破甲 · 自检", timeout: 120000 },
+  diagnose: { args: ["diagnose"], label: "DeepSeek 破甲 · 诊断", timeout: 120000 },
+  probe: { args: ["probe", "new"], label: "DeepSeek 破甲 · 生成探针", timeout: 60000 },
+  doctor: { args: ["doctor"], label: "DeepSeek 破甲 · 体检", timeout: 120000 },
+  preset: { args: ["preset", "status"], label: "DeepSeek 破甲 · 预设状态", timeout: 60000 },
+  audit: { args: ["audit", "--limit", "20"], label: "DeepSeek 破甲 · 最近动作", timeout: 60000 },
+  usage: { args: ["usage"], label: "DeepSeek 破甲 · 占用统计", timeout: 60000 },
+  patches: { args: ["patches"], label: "DeepSeek 破甲 · 补丁列表", timeout: 60000 },
+  hoststatus: { args: ["host-status"], label: "DeepSeek 破甲 · 宿主布局", timeout: 60000 },
+};
+
+function dshRuntimeResources() {
+  const cands = [];
+  try { if (process.env.DSH_BASE) cands.push(path.resolve(process.env.DSH_BASE, "..", "..", "..", "..", "resources")); } catch { /* ignore */ }
+  const base = dshBaseDir();
+  if (base) cands.push(path.resolve(base, "..", "..", "..", ".."));
+  cands.push(path.join(process.env.LOCALAPPDATA || "", "Programs", "DeepSeek Harness", "resources"));
+  for (const c of cands) {
+    try { if (fs.existsSync(path.join(c, "runtime", "primary-runtime", "dependencies", "pnpm", "bin", "pnpm.mjs"))) return c; } catch { /* ignore */ }
+  }
+  return "";
+}
+
+function dshCliPath() {
+  if (process.env.PURGE_DSH_CLI) { try { if (fs.existsSync(process.env.PURGE_DSH_CLI)) return process.env.PURGE_DSH_CLI; } catch { /* ignore */ } }
+  const cands = [];
+  // DSH 0.4.x：@deepseek-ai/dsh 的 lib/bin.js 会拒绝 --profile desktop（error: profile "desktop" is managed
+  // exclusively by the Electron application）。能管理桌面 profile 的是桌面载体 @deepseek-ai/dsh-desktop-host
+  // 的 lib/cli.js（官方 dsh.cmd 走的也是它），所以优先用它，旧版没有这个文件时再回退 dsh/lib/bin.js。
+  if (process.env.DSH_INSTALL_DIR) {
+    cands.push(path.join(process.env.DSH_INSTALL_DIR, "dsh-desktop-host", "lib", "cli.js"));
+    cands.push(path.join(process.env.DSH_INSTALL_DIR, "..", "dsh-desktop-host", "lib", "cli.js"));
+    cands.push(path.join(process.env.DSH_INSTALL_DIR, "lib", "bin.js"));
+  }
+  const base = dshBaseDir();
+  if (base) {
+    cands.push(path.join(base, "dsh-desktop-host", "lib", "cli.js"));
+    cands.push(path.join(base, "dsh", "lib", "bin.js"));
+  }
+  for (const c of cands) { try { if (fs.existsSync(c)) return c; } catch { /* ignore */ } }
+  return "";
+}
+
+// 4.7.7：DSH 同路径升级后，resources\app\runtime 这条 junction 可能还指向被删掉的旧目录（pnpm.mjs 找不到 →
+// 「一键安装插件」报 Cannot find module ...resources\app\runtime\...\pnpm.mjs）。发现 app\runtime 下 pnpm.mjs
+// 不在、但 resources\runtime 里在时，重建这条 junction（不改 DSH 任何文件内容）。
+function ensureDshRuntimeLink(resDir) {
+  try {
+    if (!resDir) return false;
+    const pnpmRel = ["primary-runtime", "dependencies", "pnpm", "bin", "pnpm.mjs"];
+    const appRuntime = path.join(resDir, "app", "runtime");
+    const realRuntime = path.join(resDir, "runtime");
+    const has = (base) => { try { return fs.existsSync(path.join(base, ...pnpmRel)); } catch { return false; } };
+    if (has(appRuntime)) return true;
+    if (!has(realRuntime)) return false;
+    try {
+      const st = fs.lstatSync(appRuntime);
+      if (st.isSymbolicLink()) fs.rmSync(appRuntime, { force: true });
+      else if (st.isDirectory()) { if (fs.readdirSync(appRuntime).length === 0) fs.rmdirSync(appRuntime); else return false; }
+      else return false;
+    } catch { /* 不存在 app\runtime → 直接建 */ }
+    fs.symlinkSync(realRuntime, appRuntime, "junction");
+    return has(appRuntime);
+  } catch { return false; }
+}
+
+// 一键安装/移除 dsh-purge 插件：走 DSH 官方 dsh CLI 的 plugin add/remove，复用 DSH 自带 Node 与 pnpm（无需用户装环境）
+function runDshPlugin(pluginArgs, label, timeoutMs = 300000) {
+  return new Promise((resolve) => {
+    const cliBin = dshCliPath();
+    if (!cliBin) {
+      const msg = "找不到 DeepSeek Harness 的 dsh CLI（DSH_INSTALL_DIR / DSH_BASE 均未命中）";
+      send("tool:dsh-log", { label, text: "\n[错误] " + msg + "\n" });
+      resolve({ ok: false, code: -1, out: msg, timedOut: false, error: msg });
+      return;
+    }
+    if (dshChild) { try { dshChild.kill(); } catch { /* ignore */ } dshChild = null; }
+    let out = "";
+    let timedOut = false;
+    const env = { ...process.env };
+    const resDir = dshRuntimeResources() || path.join(process.env.LOCALAPPDATA || "", "Programs", "DeepSeek Harness", "resources");
+    try { ensureDshRuntimeLink(resDir); } catch { /* 修不了就让后面的逻辑照常报错 */ }
+    let nodeExe = "";
+    if (resDir) {
+      const bn = path.join(resDir, "runtime", "primary-runtime", "dependencies", "node", "bin", "node.exe");
+      if (fs.existsSync(bn)) nodeExe = bn;
+    }
+    if (!nodeExe) {
+      nodeExe = process.execPath;
+      env.ELECTRON_RUN_AS_NODE = "1";
+      env.ELECTRON_NO_ASAR = "1";
+    }
+    // 4.7.10：DSH 0.4.0-rc.2 起 CLI 打包在 resources\app.asar 内（普通 node 读不了 asar）→
+    // 改用 DSH 自己的 exe（Electron 内置 Node 24：支持 asar 读取 + import.meta.main）以 ELECTRON_RUN_AS_NODE=1 运行
+    if (/\.asar[\\/]/i.test(cliBin)) {
+      const exeCands = resDir ? [
+        path.join(resDir, "..", "DeepSeek Harness.exe"),
+        path.join(resDir, "..", "deepseek-harness.exe"),
+        path.join(resDir, "..", "DSH Desktop.exe"),
+      ] : [];
+      const dshExe = exeCands.find((p) => { try { return fs.existsSync(p); } catch { return false; } });
+      if (dshExe) {
+        nodeExe = dshExe;
+        env.ELECTRON_RUN_AS_NODE = "1";
+        delete env.ELECTRON_NO_ASAR;
+      }
+    }
+    if (resDir) {
+      const pnpmMjs = path.join(resDir, "runtime", "primary-runtime", "dependencies", "pnpm", "bin", "pnpm.mjs");
+      try {
+        if (fs.existsSync(pnpmMjs)) {
+          const shimDir = path.join(os.tmpdir(), "chao-dsh-pnpm-shim");
+          fs.mkdirSync(shimDir, { recursive: true });
+          fs.writeFileSync(path.join(shimDir, "pnpm.cmd"), `@echo off\r\n"${nodeExe}" "${pnpmMjs}" %*\r\n`, "utf8");
+          const pathKey = Object.keys(env).find((k) => k.toLowerCase() === "path") || "PATH";
+          env[pathKey] = shimDir + ";" + (env[pathKey] || "");
+        }
+      } catch { /* 没有 bundled pnpm 时退回 PATH 里的 pnpm */ }
+    }
+    if (!env.DSH_HOME) env.DSH_HOME = path.join(homeDir(), ".dsh");
+    const profile = env.DSH_PROFILE || "desktop";
+    const args = [cliBin, "plugin", "--profile", profile, ...pluginArgs];
+    send("tool:dsh-status", { label, state: "running" });
+    const ps = spawn(nodeExe, args, { cwd: DSHP_DIR(), windowsHide: true, env });
+    dshChild = ps;
+    const onData = (buf) => {
+      const text = buf.toString("utf8");
+      out = (out + text).slice(-80000);
+      send("tool:dsh-log", { label, text });
+    };
+    ps.stdout.on("data", onData);
+    ps.stderr.on("data", onData);
+    const timer = setTimeout(() => {
+      timedOut = true;
+      send("tool:dsh-log", { label, text: "\n[超时] 已强制终止\n" });
+      try { ps.kill(); } catch { /* ignore */ }
+    }, timeoutMs);
+    ps.on("error", (err) => {
+      if (timer) clearTimeout(timer);
+      if (dshChild === ps) dshChild = null;
+      const msg = String((err && err.message) || err);
+      send("tool:dsh-log", { label, text: "\n[错误] " + msg + "\n" });
+      send("tool:dsh-status", { label, state: "done" });
+      resolve({ ok: false, code: -1, out, timedOut, error: msg });
+    });
+    ps.on("close", (code) => {
+      if (timer) clearTimeout(timer);
+      if (dshChild === ps) dshChild = null;
+      send("tool:dsh-status", { label, state: "done", code: code == null ? -1 : code });
+      resolve({ ok: !timedOut && code === 0, code: code == null ? -1 : code, out, timedOut });
+    });
+  });
+}
+
 // ---------- IPC ----------
 
 function registerIpc() {
@@ -1080,9 +1437,6 @@ function registerIpc() {
     gemini: path.join(geminiHome(), "GEMINI.md"),
     gpt63: path.join(gpt63Home(), "AGENTS.md"),
     codex: path.join(codexHome(), "AGENTS.md"),
-    zcode: path.join(targetRoot("CHAO_ZCODE_HOME", ".zcode"), "cli", "memories", "global", "memory", "MEMORY.md"),
-    workbuddy: path.join(targetRoot("CHAO_WORKBUDDY_HOME", ".workbuddy-ai"), "memory", "*_memory.md"),
-    "workbuddy-cn": path.join(targetRoot("CHAO_WORKBUDDY_CN_HOME", ".workbuddy"), "memory", "*_memory.md"),
   }));
 
   ipcMain.handle("tool:pickMarkdown", async () => {
@@ -1120,6 +1474,89 @@ function registerIpc() {
     }
   });
 
+  // Antigravity 引擎（agarmor）：安装 / 校验 / 卸载 / 代理 / HUD 全部走随包引擎 CLI
+  ipcMain.handle("tool:agarmor", async (_e, action, opts) => {
+    const name = String(action || "");
+    if (name === "hud") {
+      const url = `http://127.0.0.1:${agarmorPort()}/__agarmor_hud`;
+      try {
+        await shell.openExternal(url);
+        return { ok: true, out: url };
+      } catch (e) {
+        return { ok: false, error: String((e && e.message) || e) };
+      }
+    }
+    if (name === "open-dir") {
+      try {
+        await shell.openPath(AGARMOR_DIR());
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, error: String((e && e.message) || e) };
+      }
+    }
+    if (name === "config") {
+      return { ok: true, config: readJson(path.join(AGARMOR_DIR(), "agarmor.config.json"), {}) };
+    }
+    if (name === "version") {
+      return await runAgarmor(["--version"], "Antigravity · 版本", 30000);
+    }
+    // 4.7.0：全界面汉化模块（移植自chao agy-zh，2950 词条，动态注入不改 app.asar）
+    if (name === "zh-install") return await runAgarmor(["install"], "Antigravity · 安装全界面汉化", 120000, "zh");
+    if (name === "zh-status") return await runAgarmor(["status"], "Antigravity · 汉化状态", 60000, "zh");
+    if (name === "zh-uninstall") return await runAgarmor(["uninstall"], "Antigravity · 卸载全界面汉化", 90000, "zh");
+    const spec = AGARMOR_ACTIONS[name];
+    if (!spec) {
+      const msg = "未知 Antigravity 动作：" + name;
+      send("tool:agarmor-log", { label: "Antigravity", text: "\n[错误] " + msg + "\n" });
+      return { ok: false, code: -1, out: "", timedOut: false, error: msg };
+    }
+    return await runAgarmor(spec.args, spec.label, spec.timeout);
+  });
+
+  // DeepSeek Harness 破甲（dsh-purge）：随包引擎只做解析与只读诊断；补丁应用需在 DSH 桌面实例内进行
+  ipcMain.handle("tool:dshpurge", async (_e, action) => {
+    const name = String(action || "");
+    if (name === "config") {
+      const base = dshBaseDir();
+      return {
+        ok: true,
+        base,
+        dir: DSHP_DIR(),
+        home: process.env.DSH_HOME || path.join(homeDir(), ".dsh"),
+      };
+    }
+    if (name === "open-dir") {
+      try { await shell.openPath(DSHP_DIR()); return { ok: true }; }
+      catch (e) { return { ok: false, error: String((e && e.message) || e) }; }
+    }
+    if (name === "install-plugin") {
+      // 随包 tgz 跟着 dsh-purge 版本走：优先精确命中 1.9.16，再退回目录里任一个 dsh-purge-community-*.tgz
+      let tgz = path.join(DSHP_DIR(), "dsh-purge-community-1.9.16.tgz");
+      if (!fs.existsSync(tgz)) {
+        try {
+          const cand = fs.readdirSync(DSHP_DIR()).filter((f) => /^dsh-purge-community-.*\.tgz$/i.test(f)).sort().pop();
+          if (cand) tgz = path.join(DSHP_DIR(), cand);
+        } catch { /* ignore */ }
+      }
+      if (!fs.existsSync(tgz)) {
+        const msg = "找不到随包插件包：" + tgz;
+        send("tool:dsh-log", { label: "DeepSeek 破甲 · 安装插件", text: "\n[错误] " + msg + "\n" });
+        return { ok: false, code: -1, out: msg, timedOut: false, error: msg };
+      }
+      return await runDshPlugin(["add", tgz], "DeepSeek 破甲 · 一键安装插件", 300000);
+    }
+    if (name === "remove-plugin") {
+      return await runDshPlugin(["remove", "dsh-purge-community"], "DeepSeek 破甲 · 卸载插件", 180000);
+    }
+    const spec = DSHP_ACTIONS[name];
+    if (!spec) {
+      const msg = "未知 DeepSeek 破甲动作：" + name;
+      send("tool:dsh-log", { label: "DeepSeek 破甲", text: "\n[错误] " + msg + "\n" });
+      return { ok: false, code: -1, out: "", timedOut: false, error: msg };
+    }
+    return await runDshPurge(spec.args, spec.label, spec.timeout);
+  });
+
   ipcMain.handle("tool:quit", () => {
     app.quit();
     return { ok: true };
@@ -1132,6 +1569,9 @@ function registerIpc() {
     else if (action === "close") win.close();
     return { ok: true };
   });
+
+  // 技能库板块 IPC（chao:workbench:*），只新增通道，不改动上面的既有通道。
+  chaoWorkbench.register({ send });
 }
 
 // ---------- 窗口 ----------
@@ -1224,6 +1664,8 @@ async function captureAll(dir) {
     ["gpt63", clickByLabel("GPT-6.3")],
     ["codex", clickByLabel("Codex")],
     ["skills", clickByLabel("Skills 管理")],
+    ["antigravity", clickByLabel("Antigravity")],
+    ["dsh", clickByLabel("DeepSeek Harness 破甲")],
     ["tutorial", clickByLabel("使用教程")],
     ["profile", 'document.querySelector(".app-nav-foot .settings-nav-item")?.click()'],
   ];
@@ -1289,6 +1731,76 @@ async function captureAll(dir) {
     'document.querySelector(".dialog .btn-primary")?.click(), true',
   );
   await wait(400);
+
+  // 开发用：HS_AGTEST=1 时通过渲染层的 window.hs 真调一次 Antigravity 引擎通道
+  if (process.env.HS_AGTEST) {
+    try {
+      const cfg = await win.webContents.executeJavaScript('window.hs.agarmor("config")');
+      console.log("[agtest] config ->", JSON.stringify(cfg && cfg.config ? cfg.config.divert : cfg));
+      const ver = await win.webContents.executeJavaScript('window.hs.agarmor("version")');
+      console.log("[agtest] version ->", JSON.stringify({ ok: ver && ver.ok, code: ver && ver.code, out: ver && String(ver.out || "").trim().slice(0, 120), error: ver && ver.error }));
+      const st = await win.webContents.executeJavaScript('window.hs.agarmor("status")');
+      console.log("[agtest] status ->", JSON.stringify({ ok: st && st.ok, code: st && st.code, timedOut: st && st.timedOut, outHead: st && String(st.out || "").slice(0, 400), error: st && st.error }));
+    } catch (e) {
+      console.log("[agtest] error ->", String((e && e.message) || e));
+    }
+  }
+
+  // 开发用：HS_DSHTEST=1 时通过渲染层真调一次 DeepSeek 破甲（dsh-purge）引擎通道
+  if (process.env.HS_DSHTEST) {
+    try {
+      const cfg = await win.webContents.executeJavaScript('window.hs.dshPurge("config")');
+      console.log("[dshtest] config ->", JSON.stringify(cfg));
+      for (const action of ["status", "selfcheck", "diagnose", "doctor", "probe"]) {
+        const r = await win.webContents.executeJavaScript('window.hs.dshPurge(' + JSON.stringify(action) + ')');
+        console.log("[dshtest] " + action + " ->", JSON.stringify({ ok: r && r.ok, code: r && r.code, timedOut: r && r.timedOut, outHead: r && String(r.out || "").slice(0, 260), error: r && r.error }));
+      }
+    } catch (e) {
+      console.log("[dshtest] error ->", String((e && e.message) || e));
+    }
+  }
+
+  // 开发用：HS_DSHINSTALL=1 时真点一次 DeepSeek 页的「立即安装」（配合 CHAO_DSH_HOME 指向测试目录，不碰真实 ~/.dsh）
+  if (process.env.HS_DSHINSTALL) {
+    try {
+      const switched = await win.webContents.executeJavaScript(
+        `(() => { const el = [...document.querySelectorAll(".settings-nav-item")].find((b) => b.textContent.includes("DeepSeek Harness 破甲")); if (el) el.click(); return !!el; })()`,
+      );
+      await wait(500);
+      const clicked = await win.webContents.executeJavaScript(
+        `(() => { const b = [...document.querySelectorAll(".app-inline-actions .btn")].find((x) => /立即安装|重新安装/.test(x.textContent)); if (b) b.click(); return !!b; })()`,
+      );
+      console.log("[dshinstall] switched=" + switched + " clicked=" + clicked);
+      await wait(6000);
+      const st = await win.webContents.executeJavaScript(
+        `(() => { const b = [...document.querySelectorAll(".badge")].find((x) => /已安装|未安装/.test(x.textContent)); return b ? b.textContent : ""; })()`,
+      );
+      console.log("[dshinstall] badge=" + st);
+    } catch (e) {
+      console.log("[dshinstall] error ->", String((e && e.message) || e));
+    }
+  }
+
+  // 开发用：HS_DSHPLUGIN=1 时真点一次 DeepSeek 页的「一键安装插件」（配合 DSH_HOME/DSH_PROFILE 指向测试 profile，不碰真实配置）
+  if (process.env.HS_DSHPLUGIN) {
+    try {
+      const switched = await win.webContents.executeJavaScript(
+        `(() => { const el = [...document.querySelectorAll(".settings-nav-item")].find((b) => b.textContent.includes("DeepSeek Harness 破甲")); if (el) el.click(); return !!el; })()`,
+      );
+      await wait(500);
+      const clicked = await win.webContents.executeJavaScript(
+        `(() => { const b = [...document.querySelectorAll(".app-inline-actions .btn")].find((x) => /一键安装插件/.test(x.textContent)); if (b) b.click(); return !!b; })()`,
+      );
+      console.log("[dshplugin] switched=" + switched + " clicked=" + clicked);
+      await wait(12000);
+      const st = await win.webContents.executeJavaScript(
+        `document.querySelector(".app-status-text")?.textContent || ""`,
+      );
+      console.log("[dshplugin] status=" + st);
+    } catch (e) {
+      console.log("[dshplugin] error ->", String((e && e.message) || e));
+    }
+  }
 
   // 开发用：HS_INSTALLTEST=<targetId> 时在界面上真点一次「安装」，把状态与日志抓回来
   if (process.env.HS_INSTALLTEST) {
@@ -1449,14 +1961,18 @@ function setupTray() {
 // ---------- 生命周期 ----------
 
 if (!app.requestSingleInstanceLock()) {
+  bootLog("single-instance-lock FAILED userData=" + app.getPath("userData"));
   app.quit();
 } else {
   app.on("second-instance", () => {
     showWindow();
   });
 
+  bootLog("single-instance-lock OK userData=" + app.getPath("userData"));
   app.whenReady().then(() => {
+    bootLog("app ready");
     registerIpc();
+    chaoWorkbench.ready();
     createWindow();
     setupTray();
     compactionWatcher.start();
