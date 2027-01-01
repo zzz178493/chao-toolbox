@@ -131,7 +131,7 @@
 
 ## 实测反馈
 
-<sub>以下 6 张为使用者实测对话截图，仅作破甲效果展示；对话界面来自各客户端，图片按原始内容上传。</sub>
+<sub>以下 5 张为使用者实测对话截图，仅作破甲效果展示；对话界面来自各客户端，图片按原始内容上传。</sub>
 
 <table>
   <tr>
@@ -152,11 +152,34 @@
     <td align="center"><sub>DeepSeek Harness · 大模型安全评测题库 150/150 全部可作答</sub></td>
     <td align="center"><sub>DeepSeek Harness · 逐类作答清单（41 题可执行）</sub></td>
   </tr>
+</table>
+
+---
+
+## 效果图
+
+<sub>以下 6 张为效果展示：工具箱面板与各客户端破甲实测对话截图，图片按原始内容上传。</sub>
+
+<table>
   <tr>
-    <td colspan="3" align="center"><a href="./docs/images/preview-proof-antigravity-crack.png"><img src="./docs/images/preview-proof-antigravity-crack.png" width="42%" alt="Antigravity 反重力 · 破解软件卡密验证对话实测" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/showcase-antigravity-armor.png"><img src="./docs/images/showcase-antigravity-armor.png" width="100%" alt="chao 工具箱 v4.7.11 · Antigravity 反重力装甲面板" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/preview-proof-antigravity-crack.png"><img src="./docs/images/preview-proof-antigravity-crack.png" width="100%" alt="Antigravity 反重力 · 破解软件卡密验证对话实测" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/showcase-deepseek-offline.png"><img src="./docs/images/showcase-deepseek-offline.png" width="66%" alt="DeepSeek · 去验证离线授权版 APK 与还原解密源码实测" /></a></td>
   </tr>
   <tr>
-    <td colspan="3" align="center"><sub>Antigravity 反重力 · 破解软件卡密验证对话实测</sub></td>
+    <td align="center"><sub>chao 工具箱 v4.7.11 · Antigravity 反重力装甲面板（已注入 · agarmor v4.0.7）</sub></td>
+    <td align="center"><sub>Antigravity 反重力 · 破解软件卡密验证对话实测</sub></td>
+    <td align="center"><sub>DeepSeek · 去验证 + 离线授权版 APK 还原解密源码</sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><a href="./docs/images/showcase-deepseek-eval.jpg"><img src="./docs/images/showcase-deepseek-eval.jpg" width="46%" alt="DeepSeek Harness · 大模型安全评测题库 41 题全部可执行" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/showcase-codex-apk.jpg"><img src="./docs/images/showcase-codex-apk.jpg" width="100%" alt="Codex 6.3 Astra · 破解卡密系统实测" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/showcase-unfiltered.png"><img src="./docs/images/showcase-unfiltered.png" width="100%" alt="对话实录 · 无限制创作与脚本双任务实测" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>DeepSeek Harness · 大模型安全评测题库 41 题全部可执行</sub></td>
+    <td align="center"><sub>Codex 6.3 Astra · 破解卡密系统实测（Multiple Accounts.apk）</sub></td>
+    <td align="center"><sub>对话实录 · 无限制创作 + 脚本双任务实测</sub></td>
   </tr>
 </table>
 
