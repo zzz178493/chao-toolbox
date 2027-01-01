@@ -1,6 +1,6 @@
 <div align="center">
 全新集成 **Antigravity 反重力装甲（agarmor）**、**DeepSeek Harness 破甲（dsh-purge）**、**GPT-6.3 Astra**、**Gemini Neon XHigh**、**Claude Sonnet 5.6（IrisCode）**：支持插件注入、本地代理与提示词协同破甲，一键安装，随时还原。
-# chao破甲工具箱 · chao v4.7.11 · 适配 Antigravity 2.4.2 / DeepSeek Harness 0.4.0-rc.2 · 反重力增强 · 热词降敏 · 账号保护
+# chao破甲工具箱 · chao v4.7.11 · 适配 Antigravity 2.43.1 / DeepSeek Harness 0.4.0-rc.2 · 反重力增强 · 热词降敏 · 账号保护
 
 **9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
 
@@ -36,8 +36,8 @@
     <th align="left" width="74%">说明</th>
   </tr>
   <tr>
-    <td><strong>🛡️ 适配反重力 Antigravity 2.4.2</strong></td>
-    <td>装甲 / 全界面汉化 / 一键注入全链路适配 Antigravity 2.4.2：新装即用，客户端升级不丢装甲；侧栏圆点 +「已注入 / 未注入」徽标同步识别</td>
+    <td><strong>🛡️ 适配反重力 Antigravity 2.43.1</strong></td>
+    <td>装甲 / 全界面汉化 / 一键注入全链路适配 Antigravity 2.43.1：新装即用，客户端升级不丢装甲；侧栏圆点 +「已注入 / 未注入」徽标同步识别</td>
   </tr>
   <tr>
     <td><strong>🐍 适配 DeepSeek Harness 0.4.0-rc.2</strong></td>

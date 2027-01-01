@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [4.7.11] - 2027-01-02
 
 ### Changed
-- **适配反重力 Antigravity 2.4.2**：装甲 / 全界面汉化 / 一键注入全链路适配 Antigravity 2.4.2，客户端升级不丢装甲；侧栏圆点 +「已注入 / 未注入」徽标同步识别。
+- **适配反重力 Antigravity 2.43.1**：装甲 / 全界面汉化 / 一键注入全链路适配 Antigravity 2.43.1，客户端升级不丢装甲；侧栏圆点 +「已注入 / 未注入」徽标同步识别。
 - **适配 DeepSeek Harness 0.4.0-rc.2**：DSH Desktop 0.4.0-rc.2 封包安装兼容——一键安装 dsh-purge 1.9.16，自动用 DSH 自带 Node 跑 asar 内 CLI，装完自动应用 58/58 补丁，selfcheck「所有层都在位」。
 
 ### Highlights
