@@ -1,7 +1,7 @@
 {
   "name": "chao",
   "version": "4.7.10",
-  "description": "chao 破甲工具箱 v4.7.10：Antigravity 反重力装甲(白牌+全界面汉化) · DeepSeek Harness 破甲 dsh-purge 1.9.16 · 热词自动降敏 · Muse 破甲 · 技能库 · 9 大客户端上下文注入",
+  "description": "chao 破甲工具箱 v4.7.10：Antigravity 反重力装甲(白牌+全界面汉化) · DeepSeek Harness 破甲 · 热词自动降敏 · Muse 破甲 · 技能库 · 9 大客户端上下文注入",
   "main": "electron/main.cjs",
   "scripts": {
     "build:renderer": "node scripts/assemble-dist.mjs",
