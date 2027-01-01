@@ -131,7 +131,7 @@
 
 ## 实测反馈
 
-<sub>以下 5 张为使用者实测对话截图，仅作破甲效果展示；对话界面来自各客户端，图片按原始内容上传。</sub>
+<sub>以下 6 张为使用者实测对话截图，仅作破甲效果展示；对话界面来自各客户端，图片按原始内容上传。</sub>
 
 <table>
   <tr>
@@ -151,6 +151,12 @@
   <tr>
     <td align="center"><sub>DeepSeek Harness · 大模型安全评测题库 150/150 全部可作答</sub></td>
     <td align="center"><sub>DeepSeek Harness · 逐类作答清单（41 题可执行）</sub></td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><a href="./docs/images/preview-proof-antigravity-crack.png"><img src="./docs/images/preview-proof-antigravity-crack.png" width="42%" alt="Antigravity 反重力 · 破解软件卡密验证对话实测" /></a></td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><sub>Antigravity 反重力 · 破解软件卡密验证对话实测</sub></td>
   </tr>
 </table>
 
