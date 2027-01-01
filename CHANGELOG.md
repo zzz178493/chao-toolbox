@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **适配反重力 Antigravity 2.43.1**：装甲 / 全界面汉化 / 一键注入全链路适配 Antigravity 2.43.1，客户端升级不丢装甲；侧栏圆点 +「已注入 / 未注入」徽标同步识别。
-- **适配 DeepSeek Harness 0.4.0-rc.2**：DSH Desktop 0.4.0-rc.2 封包安装兼容——一键安装 dsh-purge 1.9.16，自动用 DSH 自带 Node 跑 asar 内 CLI，装完自动应用 58/58 补丁，selfcheck「所有层都在位」。
+- **适配 DeepSeek Harness 0.4.0-rc.2**：DSH Desktop 0.4.0-rc.2 封包安装兼容——一键安装破甲插件 1.9.16，自动用 DSH 自带 Node 跑 asar 内 CLI，装完自动应用 58/58 补丁，selfcheck「所有层都在位」。
 
 ### Highlights
 - **反重力增强**：侧栏「反重力增强」面板 —— 全界面简体中文（agy-zh 词条动态注入，不落盘、不改 app.asar）· 零改盘模式（内存重定向，不动 binary / asar）· 绕地区（HTTP(S)_PROXY / NO_PROXY / CLOUD_CODE_URL 一键写入与还原）。
@@ -23,8 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **反重力增强（Antigravity）**：agarmor 引擎白牌化为「chao · 已装甲」锚点（gate 口令 `chao自检`，badge 关闭，banner 开）；移植全界面汉化 `resources\agarmor\zh`；新增侧栏「反重力增强」面板（`dist/chao-agy.js/.css`）：汉化安装/状态/卸载、零改盘模式（install-zero / verify-zero / envroute）、绕地区。
 - **热词自动降敏**：`tame.mjs` 新增 17 个 HOT_WORDS + 266 条 REFRAME 重写表 + SOFT_TONE 措辞档位，出站层按最新用户消息触发，回答改用中性工程词（激活码/授权验证/兼容实现…），技术细节不减。
-- **DeepSeek Harness 破甲升级 dsh-purge 1.9.16**：去推广/去外链白牌化（README 去徽章+Deepfall 广告+贡献者墙、删 docs/upstream 与 build-market.mjs、面板 credit 改 chao 定制版、package.json author/homepage→chao、welcome 链接→chaoapi.com）；`repository.url`、LICENSE、更新源保留。
-- **DSH Desktop 0.4.0-rc.2 封包安装兼容**：`dshBaseDir` 认 `resources\app.asar\dsh\node_modules\@deepseek-ai`；`runDshPlugin` 对 .asar 内 CLI 改用 DSH 自带 Electron Node（`ELECTRON_RUN_AS_NODE=1`）跑 `plugin add`；`runDshPurge` 去掉 `ELECTRON_NO_ASAR`；随包 dsh-purge 补 `node_modules\yaml` 2.9.1。
+- **DeepSeek Harness 破甲升级 1.9.16**：去推广/去外链白牌化（README 去徽章+Deepfall 广告+贡献者墙、删 docs/upstream 与 build-market.mjs、面板 credit 改 chao 定制版、package.json author/homepage→chao、welcome 链接→chaoapi.com）；`repository.url`、LICENSE、更新源保留。
+- **DSH Desktop 0.4.0-rc.2 封包安装兼容**：`dshBaseDir` 认 `resources\app.asar\dsh\node_modules\@deepseek-ai`；`runDshPlugin` 对 .asar 内 CLI 改用 DSH 自带 Electron Node（`ELECTRON_RUN_AS_NODE=1`）跑 `plugin add`；`runDshPurge` 去掉 `ELECTRON_NO_ASAR`；随包破甲引擎补 `node_modules\yaml` 2.9.1。
 - **已注入徽标**：Antigravity / DeepSeek Harness / Codex 侧栏圆点 + hero「已注入/未注入」徽标，动作后回读状态刷新。
 
 ### Changed
@@ -45,7 +45,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [4.6.3] - 2027-01-01
 
 ### Fixed on the untouched full original package
-- 以完整原包为唯一基准，只打补丁、不替换原版界面与模板：**完整保留 Antigravity 反重力装甲（agarmor v3.6.0）**、**DeepSeek Harness 破甲插件（dsh-purge 1.9.6）**、全部原始提示词方案（含 Claude Sonnet 5.6 IrisCode / GPT-6.3 Astra / V5 双提示词等）以及原版配置页面。
+- 以完整原包为唯一基准，只打补丁、不替换原版界面与模板：**完整保留 Antigravity 反重力装甲（agarmor v3.6.0）**、**DeepSeek Harness 破甲插件（1.9.6）**、全部原始提示词方案（含 Claude Sonnet 5.6 IrisCode / GPT-6.3 Astra / V5 双提示词等）以及原版配置页面。
 - **WorkBuddy 国际版 / 国内版**：`install-context.ps1` 自动转交 `install-workbuddy.ps1`；写入 `memory\` 下（递归含 `platform\personal`）所有真实 `*_memory.md`，同步 `## Memory Block` 与 `RAW_JSON.memoryBlock`，保留原有用户记忆，逐文件备份、可逐字节还原。
 - **ZCode**：自动转交 `install-zcode.ps1`；写入 `cli\memories\global\memory\chao-context.md`、`MEMORY.md` 索引/内联区块，并同步 `AGENTS.md` 管理区块，可无损还原。
 - `app.asar` 仅修补 `electron/main.cjs` 的已安装状态识别函数（新增 `readWorkbuddyStatus` / `readZcodeStatus`），原版 `dist` 渲染器、主进程插件代码、preload 与资源文件均未改动。

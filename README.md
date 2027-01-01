@@ -1,5 +1,5 @@
 <div align="center">
-全新集成 **Antigravity 反重力装甲（agarmor）**、**DeepSeek Harness 破甲（dsh-purge）**、**GPT-6.3 Astra**、**Gemini Neon XHigh**、**Claude Sonnet 5.6（IrisCode）**：支持插件注入、本地代理与提示词协同破甲，一键安装，随时还原。
+全新集成 **Antigravity 反重力装甲（agarmor）**、**DeepSeek Harness 破甲**、**GPT-6.3 Astra**、**Gemini Neon XHigh**、**Claude Sonnet 5.6（IrisCode）**：支持插件注入、本地代理与提示词协同破甲，一键安装，随时还原。
 # chao破甲工具箱 · chao v4.7.11 · 适配 Antigravity 2.43.1 / DeepSeek Harness 0.4.0-rc.2 · 反重力增强 · 热词降敏 · 账号保护
 
 **9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
@@ -41,7 +41,7 @@
   </tr>
   <tr>
     <td><strong>🐍 适配 DeepSeek Harness 0.4.0-rc.2</strong></td>
-    <td>DSH Desktop 0.4.0-rc.2 封包安装兼容：一键安装 dsh-purge 1.9.16，自动用 DSH 自带 Node 跑 asar 内 CLI，装完自动应用 58/58 补丁，selfcheck「所有层都在位」</td>
+    <td>DSH Desktop 0.4.0-rc.2 封包安装兼容：一键安装破甲插件 1.9.16，自动用 DSH 自带 Node 跑 asar 内 CLI，装完自动应用 58/58 补丁，selfcheck「所有层都在位」</td>
   </tr>
   <tr>
     <td><strong>⚡ 反重力增强</strong></td>
@@ -107,7 +107,7 @@
   </tr>
   <tr>
     <td align="center"><sub>最新 · Antigravity 反重力装甲（agarmor v3.6.0，一键安装 / 校验 / 本地代理 / HUD 看板）</sub></td>
-    <td align="center"><sub>最新 · DeepSeek Harness 破甲（dsh-purge v1.9.6，一键插件安装与提示词注入）</sub></td>
+    <td align="center"><sub>最新 · DeepSeek Harness 破甲（v1.9.6，一键插件安装与提示词注入）</sub></td>
   </tr>
   <tr>
     <td width="50%" align="center"><a href="./docs/images/preview-gemini-light.png"><img src="./docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色磨砂界面" /></a></td>
