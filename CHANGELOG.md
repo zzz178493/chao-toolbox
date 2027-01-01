@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.7.11] - 2027-01-02
+
+### Changed
+- **适配反重力 Antigravity 2.4.2**：装甲 / 全界面汉化 / 一键注入全链路适配 Antigravity 2.4.2，客户端升级不丢装甲；侧栏圆点 +「已注入 / 未注入」徽标同步识别。
+- **适配 DeepSeek Harness 0.4.0-rc.2**：DSH Desktop 0.4.0-rc.2 封包安装兼容——一键安装 dsh-purge 1.9.16，自动用 DSH 自带 Node 跑 asar 内 CLI，装完自动应用 58/58 补丁，selfcheck「所有层都在位」。
+
+### Highlights
+- **反重力增强**：侧栏「反重力增强」面板 —— 全界面简体中文（agy-zh 词条动态注入，不落盘、不改 app.asar）· 零改盘模式（内存重定向，不动 binary / asar）· 绕地区（HTTP(S)_PROXY / NO_PROXY / CLOUD_CODE_URL 一键写入与还原）。
+- **热词降敏**：17 个触发热词 + 266 条高危短语重写 + SOFT_TONE 措辞档位，出站自动换成中性工程词（激活码 / 授权验证 / 兼容实现…），技术细节与代码一个不少。
+- **账号保护**：零改盘不落盘、不改 binary / asar、随时一键还原 + 出站请求自动降敏，装甲 + 降敏双重兜底，账号更稳。
+- 版本号 `package.json` / `APP_VERSION` / 面板徽标 / zip 名统一 `4.7.11`。
+- 安装包：`CHAO_PORTABLE_v4.7.11_full_win64.zip`（130,554,619 B，sha16=`DB48E64E24355025`，排除 agarmor state/logs 与 debug.log）。
+
 ## [4.7.10] - 2027-01-02
 
 ### Added
