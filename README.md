@@ -8,7 +8,7 @@ Antigravity 反重力装甲（agarmor）· 反重力增强（全界面汉化 · 
 
 🏆 **Windows CI 全绿 · 安装器回归 34 动作 / 16 断言 PASS · Gemini 回归 17 动作 / 12 断言 PASS · 实机 GUI 沙盒 6/6 轮 PASS · 9 大入口零空按钮 · 全程可回滚** 🎯 **chao 工具箱 v4.7.11 正式上线 · 适配 Antigravity 2.43.1 / DeepSeek Harness 0.4.0-rc.2 · 反重力增强 · 热词降敏 · 账号保护 · 推荐使用 Windows x64 便携版（免安装）**
 
-**🌐 满血中转站：[chaoapi.com](https://chaoapi.com/register) · 💬 官方 QQ 交流群：`1132887069`**
+**🌐 满血中转站：[chaoapi.com](https://chaoapi.com/register) · 💬 官方 QQ 交流群：`1132887069` · 𝕏 X：[v4.7.11 发布帖（9 连推）](https://x.com/wu2802543/status/2139128659810365878)**
 
 chao 工具箱维护 · 开源技术分享 · 仅供合法工程开发与授权技术研究使用
 
@@ -431,11 +431,13 @@ node tests/verify-gui-sandbox.mjs <便携版目录>
     <th align="center" width="260">💬 永久免费 QQ 交流群</th>
     <th align="center" width="260">🔥 chao 满血中转站</th>
     <th align="center" width="260">🐛 问题反馈与建议</th>
+    <th align="center" width="260">𝕏 X（Twitter）</th>
   </tr>
   <tr>
     <td align="center"><a href="https://qm.qq.com/q/OxEVRubrc4"><strong>群号 <code>1132887069</code> ↗</strong></a><br /><sub>更新通知 · 新手答疑 · 交流分享</sub></td>
     <td align="center"><a href="https://chaoapi.com/register"><strong><code>chaoapi.com</code> ↗</strong></a><br /><sub>快捷注册 · 配套使用</sub></td>
     <td align="center"><a href="https://github.com/zzz178493/chao-toolbox/issues"><strong>GitHub Issues ↗</strong></a><br /><sub>Bug 反馈 · 新目标建议</sub></td>
+    <td align="center"><a href="https://x.com/wu2802543/status/2139128659810365878"><strong>@wu2802543 ↗</strong></a><br /><sub>v4.7.11 发布帖 · 9 连推</sub></td>
   </tr>
 </table>
 
